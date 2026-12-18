@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skillswap — Executive Learning & Skill Exchange</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #F4FAF6; color: #0F241A; margin: 0; }
+    .brand-shadow { box-shadow: 0 10px 30px -10px rgba(6, 95, 70, 0.16); }
+    .gold-gradient { background: linear-gradient(135deg, #D4AF37 0%, #F5D77A 50%, #B8860B 100%); }
+    .obsidian-gradient { background: linear-gradient(135deg, #064E3B 0%, #0F766E 100%); }
+    .emerald-hero { background: linear-gradient(135deg, #065F46 0%, #047857 55%, #059669 100%); }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .cat-btn {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+    .cat-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.14); }
+    .cat-btn:active { transform: translateY(0) scale(0.97); }
+    .cat-btn-active { transform: translateY(-1px) scale(1.04); box-shadow: 0 8px 20px -4px rgba(6, 95, 70, 0.35); }
+    .course-card-anim {
+      animation: cardPop 0.32s ease-out both;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+    }
+    .course-card-anim:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 16px 32px -8px rgba(6, 95, 70, 0.22);
+    }
+    .course-card-anim:active {
+      transform: translateY(-1px) scale(0.97);
+    }
+    .course-card-clicked {
+      animation: cardClickBurst 0.38s ease-out forwards !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 18px 36px -8px rgba(15, 23, 42, 0.35) !important;
+    }
+    .course-card-clicked h3,
+    .course-card-clicked p,
+    .course-card-clicked span {
+      color: #ffffff !important;
+    }
+    .course-card-clicked .card-num-badge {
+      background: rgba(255, 255, 255, 0.22) !important;
+      color: #ffffff !important;
+    }
+    .course-card-clicked .card-status-badge {
+      background: rgba(255, 255, 255, 0.2) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+    }
+    .course-card-clicked .card-tag-badge {
+      background: rgba(255, 255, 255, 0.18) !important;
+      color: #ffffff !important;
+    }
+    .course-card-clicked .card-footer-row {
+      border-color: rgba(255, 255, 255, 0.25) !important;
+    }
+    @keyframes cardClickBurst {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.96); }
+      100% { transform: scale(1.03); }
+    }
+    @keyframes cardPop { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .hidden { display: none !important; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #A7F3D0; border-radius: 999px; }
+    @media print {
+      body * { visibility: hidden; }
+      #certificateModal, #certificateModal * { visibility: visible; }
+      #certificateModal { position: fixed; inset: 0; background: #fff; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F4FAF6] text-emerald-950">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden items-center gap-3 px-4 py-3 rounded-xl bg-emerald-950 text-white text-sm font-medium shadow-2xl border border-emerald-700/80 max-w-sm">
+    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+    <span id="toastMsg">Notification</span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- AUTH VIEW: REGISTER, LOGIN (REMEMBER ME) & FORGOT PASSWORD -->
+  <!-- ========================================================= -->
+  <div id="authContainer" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-emerald-950 via-emerald-900 to-[#064E3B]">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-emerald-200/80 overflow-hidden fade-in">
+      <!-- Brand Header -->
+      <div class="obsidian-gradient px-6 py-6 text-center border-b border-emerald-400/30">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-950 border-2 border-amber-400/80 flex items-center justify-center shadow-lg mb-3">
+          <span class="text-2xl font-extrabold tracking-tight bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">S</span>
+        </div>
+        <h1 class="text-2xl font-extrabold text-white tracking-tight">Skillswap<span class="text-amber-400">.</span></h1>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-emerald-100 mt-1 font-medium">Executive EdTech & Peer Platform</p>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="view-register" class="p-6 sm:p-7 max-h-[82vh] overflow-y-auto">
+        <h2 class="text-lg font-bold text-emerald-950">Create your account</h2>
+        <p class="text-xs text-emerald-800/75 mt-0.5 mb-5">Select Student or Expert / Teacher to set up your dedicated dashboard.</p>
+
+        <form id="registerForm" autocomplete="off" class="space-y-3.5">
+          <div>
+            <label for="regRole" class="block text-xs font-semibold text-emerald-900 mb-1.5">Select Role</label>
+            <select id="regRole" onchange="toggleTeacherRegFields()" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 transition">
+              <option value="Student">Student</option>
+              <option value="Teacher">Expert / Teacher</option>
+            </select>
+          </div>
+          <div>
+            <label for="regName" class="block text-xs font-semibold text-emerald-900 mb-1.5">Enter your name</label>
+            <input id="regName" type="text" required autocomplete="off" placeholder="Enter your name"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 transition" />
+          </div>
+          <div>
+            <label for="regEmail" class="block text-xs font-semibold text-emerald-900 mb-1.5">Email Address</label>
+            <input id="regEmail" type="email" required autocomplete="off" placeholder="you@example.com"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 transition" />
+          </div>
+          <div>
+            <label for="regPassword" class="block text-xs font-semibold text-emerald-900 mb-1.5">Password</label>
+            <input id="regPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Minimum 6 characters"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 transition" />
+          </div>
+
+          <!-- Expert / Teacher Extra Registration Fields -->
+          <div id="teacherRegFields" class="hidden space-y-3 pt-2 border-t border-emerald-100">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Expert / Teacher Credentials (Admin Verified)</div>
+            <div>
+              <label for="regQual" class="block text-xs font-semibold text-emerald-900 mb-1">Qualification</label>
+              <input id="regQual" type="text" autocomplete="off" placeholder="e.g. M.Tech CS, PhD, Senior Architect"
+                class="w-full px-3.5 py-2 rounded-xl border border-emerald-200 text-xs focus:outline-none focus:border-emerald-600" />
+            </div>
+            <div>
+              <label for="regSkills" class="block text-xs font-semibold text-emerald-900 mb-1">Skills / Subject</label>
+              <input id="regSkills" type="text" autocomplete="off" placeholder="e.g. Python, SQL, Finance, Startup Plan"
+                class="w-full px-3.5 py-2 rounded-xl border border-emerald-200 text-xs focus:outline-none focus:border-emerald-600" />
+            </div>
+            <div>
+              <label for="regExp" class="block text-xs font-semibold text-emerald-900 mb-1">Teaching Experience</label>
+              <input id="regExp" type="text" autocomplete="off" placeholder="e.g. 6 years teaching & mentoring"
+                class="w-full px-3.5 py-2 rounded-xl border border-emerald-200 text-xs focus:outline-none focus:border-emerald-600" />
+            </div>
+            <div>
+              <label for="regPhoto" class="block text-xs font-semibold text-emerald-900 mb-1">Profile Photo</label>
+              <input id="regPhoto" type="file" accept="image/*"
+                class="w-full text-xs text-emerald-800 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-900 hover:file:bg-emerald-100" />
+            </div>
+            <div>
+              <label for="regCert" class="block text-xs font-semibold text-emerald-900 mb-1">Certificate (optional)</label>
+              <input id="regCert" type="file" accept=".pdf,image/*"
+                class="w-full text-xs text-emerald-800 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-900 hover:file:bg-emerald-100" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition shadow-md">
+            Create Account
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-emerald-100 text-center">
+          <p class="text-xs text-emerald-800">
+            Already registered?
+            <button type="button" onclick="switchAuthView('login')" class="font-bold text-emerald-950 hover:text-emerald-700 underline underline-offset-2 ml-1">
+              Sign in here
+            </button>
+          </p>
+        </div>
+      </div>
+
+      <!-- LOGIN FORM (WITH REMEMBER ME & FORGOT PASSWORD) -->
+      <div id="view-login" class="p-6 sm:p-7 hidden">
+        <h2 class="text-lg font-bold text-emerald-950">Sign in to Skillswap</h2>
+        <p class="text-xs text-emerald-800/75 mt-0.5 mb-5">Enter your email ID and password to access your dashboard.</p>
+
+        <form id="loginForm" autocomplete="off" class="space-y-4">
+          <div>
+            <label for="loginEmail" class="block text-xs font-semibold text-emerald-900 mb-1.5">Email Address</label>
+            <input id="loginEmail" type="email" required autocomplete="off" placeholder="you@example.com"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 transition" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="loginPassword" class="block text-xs font-semibold text-slate-700">Password</label>
+              <button type="button" onclick="switchAuthView('forgot')" class="text-[11px] font-semibold text-amber-700 hover:text-slate-900 underline underline-offset-2 transition">
+                Forgot password?
+              </button>
+            </div>
+            <input id="loginPassword" type="password" required autocomplete="new-password" placeholder="Enter your password"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-900 transition" />
+          </div>
+          <div class="flex items-center justify-between pt-0.5">
+            <label for="rememberMeCheckbox" class="inline-flex items-center gap-2 py-1 cursor-pointer select-none">
+              <input id="rememberMeCheckbox" type="checkbox" checked
+                class="w-4 h-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600" />
+              <span class="text-xs font-semibold text-slate-800">Remember Me</span>
+            </label>
+            <span class="text-[11px] text-slate-500">Persistent session</span>
+          </div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition shadow-md">
+            Sign In
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-emerald-100 text-center">
+          <p class="text-xs text-emerald-800">
+            New to Skillswap?
+            <button type="button" onclick="switchAuthView('register')" class="font-bold text-emerald-950 hover:text-emerald-700 underline underline-offset-2 ml-1">
+              Back to Register
+            </button>
+          </p>
+        </div>
+      </div>
+
+      <!-- FORGOT PASSWORD FORM -->
+      <div id="view-forgot" class="p-6 sm:p-7 hidden">
+        <h2 class="text-lg font-bold text-emerald-950">Reset your password</h2>
+        <p class="text-xs text-emerald-800/75 mt-0.5 mb-5">Enter your registered email address and set a new password.</p>
+
+        <form id="forgotPasswordForm" autocomplete="off" class="space-y-4">
+          <div>
+            <label for="forgotEmail" class="block text-xs font-semibold text-emerald-900 mb-1.5">Registered Email Address</label>
+            <input id="forgotEmail" type="email" required autocomplete="off" placeholder="you@example.com"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 transition" />
+          </div>
+          <div>
+            <label for="forgotNewPassword" class="block text-xs font-semibold text-emerald-900 mb-1.5">New Password</label>
+            <input id="forgotNewPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Minimum 6 characters"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 transition" />
+          </div>
+          <div>
+            <label for="forgotConfirmPassword" class="block text-xs font-semibold text-emerald-900 mb-1.5">Confirm New Password</label>
+            <input id="forgotConfirmPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Re-enter new password"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 transition" />
+          </div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition shadow-md">
+            Update Password
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-emerald-100 text-center">
+          <button type="button" onclick="switchAuthView('login')" class="text-xs font-semibold text-emerald-900 hover:text-emerald-700 underline underline-offset-2">
+            Back to Sign In
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MAIN APPLICATION SHELL                                    -->
+  <!-- ========================================================= -->
+  <div id="appShell" class="min-h-screen flex flex-col hidden">
+
+    <!-- CLEAN STICKY GREEN & WHITE HEADER -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-emerald-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <button onclick="goHome()" class="flex items-center gap-2.5 text-left shrink-0">
+          <div class="w-9 h-9 rounded-xl obsidian-gradient border border-amber-400/70 flex items-center justify-center shadow-sm">
+            <span class="text-base font-extrabold bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">S</span>
+          </div>
+          <div class="leading-tight">
+            <div class="text-base font-extrabold text-emerald-950 tracking-tight">Skillswap<span class="text-amber-500">.</span></div>
+            <div class="text-[9px] uppercase tracking-[0.16em] text-emerald-700 font-semibold hidden sm:block">Green Executive Learning</div>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5 overflow-x-auto">
+          <!-- Free Student Chat -->
+          <button onclick="openChatModal()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition">
+            <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            <span class="hidden sm:inline">Student Chat</span>
+            <span class="sm:hidden">Chat</span>
+          </button>
+
+          <!-- Premium Plan Badge -->
+          <button id="headerPlanBtn" onclick="openPaymentModal(null)" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold shrink-0 transition">
+            Premium Plan
+          </button>
+
+          <!-- Admin Dashboard -->
+          <button onclick="openAdminModal()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition">
+            <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <span class="hidden md:inline">Admin Dashboard</span>
+            <span id="adminCountBadge" class="px-1.5 py-0.2 rounded-md bg-emerald-200/80 text-emerald-900 text-[10px] font-bold">0</span>
+          </button>
+
+          <!-- User Pill (Desktop) -->
+          <div class="hidden lg:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 shrink-0">
+            <span id="headerRoleBadge" class="px-2 py-0.5 rounded-full bg-emerald-800 text-amber-300 text-[10px] font-bold uppercase tracking-wide">Student</span>
+            <span id="headerUserName" class="text-xs font-semibold text-emerald-950">Enter your name</span>
+          </div>
+
+          <!-- Logout -->
+          <button onclick="logout()" title="Logout" class="p-2 rounded-lg border border-emerald-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-emerald-900 shrink-0 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 1: STUDENT DASHBOARD & CATALOG                     -->
+    <!-- ======================================================= -->
+    <main id="dashboardView" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 hidden fade-in">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/80 border border-emerald-200 text-emerald-900 text-xs font-semibold mb-2">
+            <span id="greetingRole">Student Dashboard</span>
+            <span>•</span>
+            <span id="greetingName">Hello, Enter your name</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-950 tracking-tight">All Languages, Business & Plans</h2>
+          <p class="text-sm text-emerald-800/75 mt-1">
+            <strong class="text-emerald-900">Free Batch:</strong> Java &amp; SQL are placed right at the top to build trust. Other skills unlock via Premium (₹499 1-Month Weekly Live or ₹999 Career &amp; Interview + Daily Live).
+          </p>
+        </div>
+
+        <div class="relative w-full md:w-80">
+          <svg class="w-4 h-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+          <input id="courseSearch" type="text" oninput="renderCourses()" placeholder="Search Java, SQL, Python..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 shadow-sm" />
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-6">
+        <!-- Student Sidebar -->
+        <aside class="w-full lg:w-64 shrink-0">
+          <div class="bg-white rounded-2xl border border-emerald-200/80 p-3 shadow-sm lg:sticky lg:top-20 space-y-3">
+            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+              <div id="sdSidebarInitials" class="w-10 h-10 rounded-xl obsidian-gradient text-amber-300 font-extrabold text-sm flex items-center justify-center shrink-0">S</div>
+              <div class="min-w-0">
+                <div id="sdSidebarName" class="text-xs font-extrabold text-emerald-950 truncate">Student Name</div>
+                <div id="sdSidebarEmail" class="text-[11px] text-emerald-700 truncate">student@skillswap.edu</div>
+              </div>
+            </div>
+            <nav aria-label="Student Dashboard Navigation" class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+              <button onclick="setStudentTab('overview')" data-stab="overview" class="sd-tab px-3 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white text-left shrink-0 transition">Explore Skills</button>
+              <button onclick="setStudentTab('profile')" data-stab="profile" class="sd-tab px-3 py-2 rounded-xl text-xs font-semibold text-emerald-900 hover:bg-emerald-50 text-left shrink-0 transition">My Profile</button>
+              <button onclick="setStudentTab('enrolled')" data-stab="enrolled" class="sd-tab px-3 py-2 rounded-xl text-xs font-semibold text-emerald-900 hover:bg-emerald-50 text-left shrink-0 transition">Enrolled & Progress</button>
+              <button onclick="setStudentTab('certificates')" data-stab="certificates" class="sd-tab px-3 py-2 rounded-xl text-xs font-semibold text-emerald-900 hover:bg-emerald-50 text-left shrink-0 transition">Certificates</button>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Student Content Panels -->
+        <div class="flex-1 min-w-0">
+          <div id="sdPanel-overview" class="sd-panel">
+            <div class="flex flex-wrap items-center gap-2.5 mb-5">
+              <button onclick="setCategory('all')" data-cat="all" class="cat-btn cat-btn-active px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-700 to-teal-600 text-white border border-emerald-700 transition">All Tracks (25)</button>
+              <button onclick="setCategory('Free')" data-cat="Free" class="cat-btn px-4 py-2 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 transition">Free Batch (2)</button>
+              <button onclick="setCategory('Technical')" data-cat="Technical" class="cat-btn px-4 py-2 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition">Technical (16)</button>
+              <button onclick="setCategory('Business')" data-cat="Business" class="cat-btn px-4 py-2 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">Business (5)</button>
+              <button onclick="setCategory('Plans')" data-cat="Plans" class="cat-btn px-4 py-2 rounded-full text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition">Plans & Strategy (4)</button>
+            </div>
+            <div id="courseGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+
+          <div id="sdPanel-profile" class="sd-panel hidden bg-white rounded-2xl border border-emerald-200 p-6 shadow-sm space-y-5 text-xs text-emerald-950">
+            <h3 class="text-base font-extrabold text-emerald-950">Student Profile</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <div class="text-[11px] text-emerald-700">Enrolled</div>
+                <div id="sdStatEnrolled" class="text-lg font-extrabold text-emerald-950 mt-0.5">0</div>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <div class="text-[11px] text-emerald-700">Avg Progress</div>
+                <div id="sdStatProgress" class="text-lg font-extrabold text-emerald-950 mt-0.5">0%</div>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <div class="text-[11px] text-emerald-700">Attendance</div>
+                <div id="sdStatAttendance" class="text-lg font-extrabold text-emerald-950 mt-0.5">92%</div>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <div class="text-[11px] text-emerald-700">Certificates</div>
+                <div id="sdStatCerts" class="text-lg font-extrabold text-emerald-950 mt-0.5">0</div>
+              </div>
+            </div>
+            <form id="studentProfileForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div>
+                <label class="block text-xs font-semibold text-emerald-900 mb-1">Full Name</label>
+                <input id="spNameInput" type="text" required class="w-full px-3 py-2 rounded-xl border border-emerald-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-emerald-900 mb-1">Email Address</label>
+                <input id="spEmailInput" type="email" readonly class="w-full px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50/40 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-emerald-900 mb-1">Learning Goal</label>
+                <input id="spGoalInput" type="text" class="w-full px-3 py-2 rounded-xl border border-emerald-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-emerald-900 mb-1">City</label>
+                <input id="spCityInput" type="text" class="w-full px-3 py-2 rounded-xl border border-emerald-200 text-xs" />
+              </div>
+              <div class="sm:col-span-2">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Save Profile</button>
+              </div>
+            </form>
+            <div><strong>Name:</strong> <span id="sdProfName">-</span></div>
+            <div><strong>Email:</strong> <span id="sdProfEmail">-</span></div>
+            <div><strong>Role:</strong> Student</div>
+          </div>
+
+          <div id="sdPanel-enrolled" class="sd-panel hidden bg-white rounded-2xl border border-emerald-200 p-6 shadow-sm space-y-5 text-xs text-emerald-950">
+            <div>
+              <h3 class="text-base font-extrabold text-emerald-950 mb-3">Enrolled Courses & Progress</h3>
+              <div id="sdEnrolledList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+            <div>
+              <h4 class="text-sm font-extrabold text-emerald-950 mb-2">Attendance Records</h4>
+              <div id="sdAttendanceList" class="space-y-2"></div>
+            </div>
+            <div>
+              <h4 class="text-sm font-extrabold text-emerald-950 mb-2">Assignments</h4>
+              <div id="sdAssignmentsList" class="space-y-2"></div>
+            </div>
+            <div>
+              <h4 class="text-sm font-extrabold text-emerald-950 mb-2">Scheduled Live Classes</h4>
+              <div id="sdLiveClassesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+            <div>
+              <h4 class="text-sm font-extrabold text-emerald-950 mb-2">Subscription & Payments</h4>
+              <div id="sdSubStatusText" class="mb-2 text-emerald-900 font-semibold"></div>
+              <div id="sdPaymentHistory" class="space-y-2"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <h4 class="text-sm font-extrabold text-emerald-950 mb-2">Notifications</h4>
+                <div id="sdNotificationsList" class="space-y-2"></div>
+              </div>
+              <div>
+                <h4 class="text-sm font-extrabold text-emerald-950 mb-2">Learning History</h4>
+                <div id="sdHistoryList" class="space-y-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sdPanel-certificates" class="sd-panel hidden bg-white rounded-2xl border border-emerald-200 p-6 shadow-sm text-xs text-emerald-950">
+            <h3 class="text-base font-extrabold text-emerald-950 mb-3">Earned Certificates</h3>
+            <p class="text-emerald-800/80 mb-3">Score 14/20 or higher on any course's 20-Question Assessment to unlock your certificate.</p>
+            <div id="sdCertificatesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 1B: EXPERT / TEACHER DASHBOARD (ADMIN-APPROVED)    -->
+    <!-- ======================================================= -->
+    <main id="teacherDashboardView" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 hidden fade-in">
+      <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 sm:p-6 shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div id="tdAvatarBox" class="w-16 h-16 rounded-2xl obsidian-gradient border-2 border-amber-400/70 flex items-center justify-center text-amber-300 font-extrabold text-xl overflow-hidden shrink-0">
+            <span id="tdAvatarInitials">T</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200 text-[11px] font-bold">Admin Verified Teacher</span>
+              <span id="tdQualificationBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold">Qualification</span>
+            </div>
+            <h2 id="tdName" class="text-2xl font-extrabold text-emerald-950 mt-1">Teacher Name</h2>
+            <p id="tdMeta" class="text-xs text-emerald-800/80 mt-0.5">Skills & Experience</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher Summary Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mb-6">
+        <div class="bg-white rounded-2xl border border-emerald-200/80 p-4 shadow-sm">
+          <div class="text-[11px] font-semibold text-emerald-700">Active Courses</div>
+          <div id="tdStatCourses" class="text-2xl font-extrabold text-emerald-950 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-emerald-200/80 p-4 shadow-sm">
+          <div class="text-[11px] font-semibold text-emerald-700">Enrolled Students</div>
+          <div id="tdStatStudents" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-emerald-200/80 p-4 shadow-sm">
+          <div class="text-[11px] font-semibold text-emerald-700">Scheduled Classes</div>
+          <div id="tdStatLive" class="text-2xl font-extrabold text-emerald-950 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-emerald-200/80 p-4 shadow-sm">
+          <div class="text-[11px] font-semibold text-emerald-700">Total Earnings</div>
+          <div id="tdStatEarnings" class="text-2xl font-extrabold text-emerald-800 mt-1">₹0</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-6">
+        <!-- Teacher Sidebar Menu -->
+        <aside class="w-full lg:w-64 shrink-0">
+          <div class="bg-white rounded-2xl border border-emerald-200/80 p-3 shadow-sm lg:sticky lg:top-20">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 px-3 py-1.5">Teacher Menu</div>
+            <nav aria-label="Teacher Dashboard Navigation" class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+              <button onclick="setTeacherTab('profile')" data-ttab="profile" class="td-tab px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-50 text-left shrink-0 transition">Teacher Profile</button>
+              <button onclick="setTeacherTab('skills')" data-ttab="skills" class="td-tab px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-50 text-left shrink-0 transition">Skills & Lessons</button>
+              <button onclick="setTeacherTab('courses')" data-ttab="courses" class="td-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white shadow-sm text-left shrink-0 transition">My Courses</button>
+              <button onclick="setTeacherTab('students')" data-ttab="students" class="td-tab px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-50 text-left shrink-0 transition">Students & Progress</button>
+              <button onclick="setTeacherTab('live')" data-ttab="live" class="td-tab px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-50 text-left shrink-0 transition">Live Classes & Schedule</button>
+              <button onclick="setTeacherTab('assignments')" data-ttab="assignments" class="td-tab px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-50 text-left shrink-0 transition">Assignments & Grading</button>
+              <button onclick="setTeacherTab('attendance')" data-ttab="attendance" class="td-tab px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-50 text-left shrink-0 transition">Student Attendance</button>
+              <button onclick="setTeacherTab('earnings')" data-ttab="earnings" class="td-tab px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-50 text-left shrink-0 transition">Earnings / Payments</button>
+              <button onclick="setTeacherTab('certificates')" data-ttab="certificates" class="td-tab px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-50 text-left shrink-0 transition">Student Certificates</button>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Teacher Content Area -->
+        <div class="flex-1 min-w-0">
+          <div id="tdPanel-profile" class="td-panel hidden">
+            <div class="bg-white rounded-2xl border border-emerald-200/80 p-6 shadow-sm space-y-4">
+              <h3 class="text-base font-extrabold text-emerald-950">Teacher Profile & Professional Details</h3>
+              <form id="teacherProfileForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-emerald-900 mb-1">Full Name</label>
+                  <input id="tpNameInput" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-emerald-200 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-emerald-900 mb-1">Qualification</label>
+                  <input id="tpQualInput" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-emerald-200 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-emerald-900 mb-1">Skills / Subjects Taught</label>
+                  <input id="tpSkillsInput" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-emerald-200 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-emerald-900 mb-1">Teaching Experience</label>
+                  <input id="tpExpInput" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-emerald-200 text-sm" />
+                </div>
+                <div class="sm:col-span-2">
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">Save Professional Profile</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div id="tdPanel-skills" class="td-panel hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+              <h3 class="text-sm font-extrabold text-emerald-950 mb-3">Add or Edit Teaching Skill</h3>
+              <form id="addTeacherSkillForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input id="tdSkillNameInput" type="text" required placeholder="Skill name (e.g. React & TypeScript)" class="px-3 py-2 rounded-xl border border-emerald-200 text-xs" />
+                <input id="tdSkillLevelInput" type="text" required placeholder="Level / Focus (e.g. Intermediate to Pro)" class="px-3 py-2 rounded-xl border border-emerald-200 text-xs" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">Save Skill</button>
+              </form>
+              <div id="tdSkillsList" class="mt-4 flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+              <h3 class="text-sm font-extrabold text-emerald-950 mb-3">Upload Lesson / Learning Material</h3>
+              <form id="uploadLessonForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input id="tdLessonTitleInput" type="text" required placeholder="Lesson title (e.g. Ch 3: Joins & Indexing)" class="px-3 py-2 rounded-xl border border-emerald-200 text-xs" />
+                <input id="tdLessonNoteInput" type="text" required placeholder="Summary or resource link/notes" class="px-3 py-2 rounded-xl border border-emerald-200 text-xs" />
+                <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-emerald-950 text-xs font-extrabold transition">Upload Material</button>
+              </form>
+              <div id="tdLessonsList" class="mt-4 space-y-2 text-xs"></div>
+            </div>
+          </div>
+
+          <div id="tdPanel-courses" class="td-panel space-y-5">
+            <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+              <h3 class="text-sm font-extrabold text-emerald-950 mb-3">Create or Add Course to My Teaching Portfolio</h3>
+              <form id="addTeacherCourseForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <select id="tdCourseSelect" class="px-3 py-2 rounded-xl border border-emerald-200 text-xs bg-white font-medium"></select>
+                <input id="tdCourseBatch" type="text" required placeholder="Batch / Schedule (e.g. Mon-Fri 6 PM)" class="px-3 py-2 rounded-xl border border-emerald-200 text-xs" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">Create / Add Course</button>
+              </form>
+            </div>
+            <div id="tdMyCoursesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+
+          <div id="tdPanel-students" class="td-panel hidden">
+            <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm overflow-x-auto">
+              <h3 class="text-sm font-extrabold text-emerald-950 mb-4">Enrolled Students & Learning Progress</h3>
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-emerald-100 text-emerald-700 uppercase text-[10px]">
+                    <th class="py-2.5 pr-3">Student</th>
+                    <th class="py-2.5 px-3">Course</th>
+                    <th class="py-2.5 px-3">Plan</th>
+                    <th class="py-2.5 px-3">Progress</th>
+                    <th class="py-2.5 pl-3">Update</th>
+                  </tr>
+                </thead>
+                <tbody id="tdStudentsBody" class="divide-y divide-emerald-50"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tdPanel-live" class="td-panel hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+              <h3 class="text-sm font-extrabold text-emerald-950 mb-3">Schedule Live Class & Teaching Slot</h3>
+              <form id="scheduleClassForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <input id="liveTopicInput" type="text" required placeholder="Session topic (e.g. Async & SQL Joins)" class="px-3 py-2 rounded-xl border border-emerald-200 text-xs" />
+                <input id="liveDateInput" type="datetime-local" required class="px-3 py-2 rounded-xl border border-emerald-200 text-xs" />
+                <select id="liveCadenceInput" class="px-3 py-2 rounded-xl border border-emerald-200 text-xs bg-white">
+                  <option value="Weekly Live Class (₹499 Track)">Weekly Live Class (₹499 Track)</option>
+                  <option value="Daily Once Live Class (₹999 Track)">Daily Once Live Class (₹999 Track)</option>
+                </select>
+                <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-emerald-950 text-xs font-extrabold transition">Schedule Class</button>
+              </form>
+            </div>
+            <div id="tdLiveClassesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <div id="tdPanel-assignments" class="td-panel hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+              <h3 class="text-sm font-extrabold text-emerald-950 mb-3">Create New Assignment</h3>
+              <form id="createAssignmentForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <input id="assignTitleInput" type="text" required placeholder="Assignment title" class="px-3 py-2 rounded-xl border border-emerald-200 text-xs" />
+                <input id="assignCourseInput" type="text" required placeholder="Subject / Course" class="px-3 py-2 rounded-xl border border-emerald-200 text-xs" />
+                <input id="assignDueInput" type="date" required class="px-3 py-2 rounded-xl border border-emerald-200 text-xs" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">Publish Assignment</button>
+              </form>
+            </div>
+            <div id="tdAssignmentsList" class="space-y-3"></div>
+          </div>
+
+          <div id="tdPanel-attendance" class="td-panel hidden">
+            <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-extrabold text-emerald-950">Mark & Manage Student Attendance</h3>
+                <span class="text-[11px] text-emerald-700">Toggle status to record attendance</span>
+              </div>
+              <div id="tdAttendanceList" class="space-y-2.5"></div>
+            </div>
+          </div>
+
+          <div id="tdPanel-earnings" class="td-panel hidden space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+                <div class="text-xs text-emerald-700">Total Earned Balance</div>
+                <div id="tdTotalEarnings" class="text-2xl font-extrabold text-emerald-950 mt-1">₹14,470</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+                <div class="text-xs text-emerald-700">Pending Payout</div>
+                <div id="tdPendingPayout" class="text-2xl font-extrabold text-amber-700 mt-1">₹4,990</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+                <div class="text-xs text-emerald-700">UPI Settlement ID</div>
+                <div class="text-base font-extrabold text-emerald-950 mt-2">6382081790</div>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-extrabold text-emerald-950">Recent Teaching Payouts</h3>
+                <button onclick="requestTeacherPayout()" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">Request Payout</button>
+              </div>
+              <div id="tdPayoutHistory" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+
+          <div id="tdPanel-certificates" class="td-panel hidden">
+            <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+              <h3 class="text-sm font-extrabold text-emerald-950 mb-4">Issue Certificates After Course & Task Completion</h3>
+              <div id="tdCertificatesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 2: COURSE WORKSPACE (PREMIUM-GATED EXCEPT FREE BATCH) -->
+    <!-- ======================================================= -->
+    <main id="courseView" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 hidden fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-emerald-200">
+        <div class="flex items-start gap-3">
+          <button onclick="goHome()" class="mt-0.5 p-2 rounded-xl bg-white border border-emerald-200 hover:bg-emerald-50 text-emerald-900 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="cwTag" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-semibold">Core</span>
+              <span id="cwAccessBadge" class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-[11px] font-bold">Preview Mode</span>
+            </div>
+            <h2 id="cwTitle" class="text-2xl font-extrabold text-emerald-950 mt-1">Course Title</h2>
+            <p id="cwSubtitle" class="text-xs text-emerald-800/80 mt-0.5">Continuous textbook reader, scratchpad & final certification</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button onclick="openVideoModal()" class="px-4 py-2.5 rounded-xl obsidian-gradient hover:opacity-95 text-amber-300 border border-amber-400/40 text-xs font-bold flex items-center gap-2 shadow-md transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            Start Live Video Call
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 mb-6">
+        <button onclick="setWorkspaceTab('textbook')" id="tabTextbook" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-700 text-white">Textbook Reader</button>
+        <button onclick="setWorkspaceTab('assessment')" id="tabAssessment" class="px-4 py-2 rounded-lg text-xs font-bold bg-white text-emerald-900 border border-emerald-200 hover:bg-emerald-50">Final 20-Question Assessment</button>
+      </div>
+
+      <div id="panelTextbook" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-emerald-200/80 p-6 sm:p-8 shadow-sm">
+          <div id="textbookContent" class="prose max-w-none space-y-5 text-sm leading-relaxed text-emerald-950/85"></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-emerald-950">Executive Scratchpad</h3>
+            <span class="text-[11px] text-emerald-600">Auto-saved</span>
+          </div>
+          <textarea id="scratchpad" oninput="saveScratchpad()" placeholder="Record key takeaways, code snippets, or session notes..."
+            class="flex-1 min-h-[280px] w-full p-3.5 rounded-xl bg-emerald-50/40 border border-emerald-200 text-xs font-mono text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 resize-none"></textarea>
+        </div>
+      </div>
+
+      <div id="panelAssessment" class="hidden">
+        <div class="bg-white rounded-2xl border border-emerald-200/80 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-6 border-b border-emerald-100">
+            <div>
+              <h3 class="text-lg font-extrabold text-emerald-950">Final 20-Question Assessment</h3>
+              <p class="text-xs text-emerald-700">Score at least 14/20 (70%) to unlock your verified Skillswap Certificate.</p>
+            </div>
+            <div id="assessmentScoreBadge" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-bold">Not submitted</div>
+          </div>
+
+          <div id="questionsContainer" class="space-y-5"></div>
+
+          <div class="mt-8 pt-5 border-t border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+            <button id="submitAssessmentBtn" onclick="submitAssessment()" class="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-md transition">
+              Submit 20-Question Assessment
+            </button>
+            <button id="openUnlockedCertBtn" onclick="openCertificateModal()" class="hidden px-6 py-2.5 rounded-xl gold-gradient text-emerald-950 text-sm font-extrabold shadow-md hover:opacity-95 transition">
+              View Unlocked Certificate
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: TWO-TIER PREMIUM UPI PAYMENT (₹499 / ₹999)         -->
+  <!-- ========================================================= -->
+  <div id="paymentModal" onclick="if(event.target === this) goBackFromPaymentModal()" class="fixed inset-0 z-50 bg-emerald-950/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-emerald-200 overflow-hidden fade-in max-h-[90vh] overflow-y-auto relative">
+      <div class="obsidian-gradient px-6 py-5 flex items-center justify-between border-b border-amber-400/30">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="goBackFromPaymentModal()" title="Back to Courses" aria-label="Back to Courses"
+            class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center transition shrink-0 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-amber-400 font-bold">Skillswap Premium Plans</span>
+            <h3 class="text-lg font-extrabold text-white mt-0.5">Choose Your Plan & Activate</h3>
+          </div>
+        </div>
+        <button type="button" onclick="goBackFromPaymentModal()" aria-label="Close Premium Modal"
+          class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center transition shrink-0 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p id="paymentSkillNotice" class="text-xs font-medium text-emerald-950 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          Select ₹499 (1 Month Only) or ₹999 to unlock courses, live sessions, and certificate eligibility.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" id="tierCard499" onclick="selectTier('499')" class="text-left p-4 rounded-xl border-2 border-amber-500 bg-amber-50/40 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-emerald-950">1 Month Plan</span>
+              <span class="text-base font-extrabold text-emerald-950">₹499</span>
+            </div>
+            <div class="text-[10px] font-bold text-amber-800 mt-0.5">1 Month Only</div>
+            <ul class="mt-2 space-y-1 text-[11px] text-emerald-900">
+              <li>• Experienced expert teacher access</li>
+              <li>• Weekly live classes</li>
+              <li>• Certificate included</li>
+            </ul>
+          </button>
+
+          <button type="button" id="tierCard999" onclick="selectTier('999')" class="text-left p-4 rounded-xl border-2 border-emerald-200 bg-white hover:border-emerald-400 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-emerald-950">Pro Career Plan</span>
+              <span class="text-base font-extrabold text-emerald-950">₹999</span>
+            </div>
+            <div class="text-[10px] font-bold text-emerald-700 mt-0.5">Career & Daily Live</div>
+            <ul class="mt-2 space-y-1 text-[11px] text-emerald-900">
+              <li>• Experienced expert teacher access</li>
+              <li>• Career guidance & interview prep</li>
+              <li>• Daily once live class</li>
+              <li>• Certificate included</li>
+            </ul>
+          </button>
+        </div>
+
+        <div class="rounded-xl bg-emerald-50/60 border border-emerald-200 p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-emerald-700">Selected Plan</span>
+            <span id="selectedPlanSummary" class="font-bold text-emerald-950">₹499 — 1 Month Only</span>
+          </div>
+          <div class="pt-2 mt-2 border-t border-emerald-200 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold">UPI Number</div>
+              <div class="text-base font-extrabold text-emerald-950 tracking-wide">6382081790</div>
+            </div>
+            <button type="button" onclick="copyUpi()" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800">
+              Copy UPI
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="utrInput" class="block text-xs font-semibold text-emerald-900 mb-1.5">Enter 12-Digit UPI Reference / UTR Number</label>
+          <input id="utrInput" type="text" placeholder="e.g. 435198201234"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600" />
+        </div>
+
+        <button onclick="submitProPayment()" class="w-full py-2.5 rounded-xl gold-gradient text-emerald-950 text-sm font-extrabold shadow-md hover:opacity-95 transition">
+          Verify Payment & Unlock Access
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: LIVE VIDEO CALL STUDIO (COURSE-ONLY)               -->
+  <!-- ========================================================= -->
+  <div id="videoModal" class="fixed inset-0 z-50 bg-emerald-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="w-full max-w-2xl bg-emerald-950 rounded-2xl shadow-2xl border border-emerald-700 overflow-hidden fade-in">
+      <div class="px-6 py-4 border-b border-emerald-800 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase tracking-widest text-emerald-400 font-bold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Session Studio
+          </div>
+          <h3 id="videoCourseTitle" class="text-base font-bold text-white">1-on-1 Mentoring Session</h3>
+        </div>
+        <button onclick="closeModal('videoModal')" class="text-emerald-200 hover:text-white p-1">✕</button>
+      </div>
+      <div class="p-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+          <div class="aspect-video rounded-xl bg-emerald-900/70 border border-emerald-700 flex flex-col items-center justify-center text-emerald-100">
+            <div class="w-12 h-12 rounded-full bg-emerald-800 flex items-center justify-center text-amber-300 font-bold mb-2">M</div>
+            <div class="text-xs font-semibold">Senior Mentor</div>
+            <div class="text-[10px] text-emerald-300">Connecting room...</div>
+          </div>
+          <div class="aspect-video rounded-xl bg-emerald-900/70 border border-amber-400/50 flex flex-col items-center justify-center text-white">
+            <div class="w-12 h-12 rounded-full obsidian-gradient border border-amber-400/60 flex items-center justify-center text-amber-300 font-bold mb-2">You</div>
+            <div id="videoUserName" class="text-xs font-semibold">Student</div>
+            <div class="text-[10px] text-emerald-400">Audio Ready</div>
+          </div>
+        </div>
+        <div class="flex items-center justify-center gap-3">
+          <button onclick="showToast('Microphone toggled')" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold">Toggle Mic</button>
+          <button onclick="showToast('Camera toggled')" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold">Toggle Camera</button>
+          <button onclick="closeModal('videoModal')" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Leave Call</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: FREE STUDENT-TO-STUDENT CHAT (MODERATED)           -->
+  <!-- ========================================================= -->
+  <div id="chatModal" class="fixed inset-0 z-50 bg-emerald-950/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-emerald-200 overflow-hidden flex flex-col max-h-[85vh] fade-in">
+      <div class="px-5 py-4 obsidian-gradient flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-white">Student-to-Student Community Chat</h3>
+          <p class="text-[11px] text-emerald-200">Free peer sharing • Automated moderation active</p>
+        </div>
+        <button onclick="closeModal('chatModal')" class="text-emerald-100 hover:text-white p-1">✕</button>
+      </div>
+
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-emerald-50/40 min-h-[260px]"></div>
+
+      <div id="chatWarning" class="hidden px-4 py-2 bg-rose-50 border-t border-rose-200 text-rose-700 text-xs font-semibold"></div>
+
+      <form id="chatForm" class="p-3 border-t border-emerald-100 bg-white flex items-center gap-2">
+        <input id="chatInput" type="text" placeholder="Share study notes or ask a question..."
+          class="flex-1 px-3.5 py-2 rounded-xl border border-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shrink-0">
+          Send
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: ADMIN DASHBOARD (rkishore112006@gmail.com)        -->
+  <!-- ========================================================= -->
+  <div id="adminModal" class="fixed inset-0 z-50 bg-emerald-950/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-emerald-200 overflow-hidden fade-in max-h-[88vh] overflow-y-auto">
+      <div class="px-6 py-4 obsidian-gradient flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-amber-400 font-bold">Admin Role & Platform Management</span>
+          <h3 class="text-base font-bold text-white">Admin Dashboard — Students, Teachers & Activity</h3>
+        </div>
+        <button onclick="closeModal('adminModal')" class="text-emerald-100 hover:text-white p-1">✕</button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3 text-xs text-emerald-900">
+          Tracking endpoint: <span class="font-bold text-emerald-950">rkishore112006@gmail.com</span> via FormSubmit
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl border border-emerald-200">
+            <div class="text-[11px] text-emerald-700">Logged Events</div>
+            <div id="adminTotalEvents" class="text-2xl font-extrabold text-emerald-950 mt-0.5">0</div>
+          </div>
+          <div class="p-3 rounded-xl border border-emerald-200">
+            <div class="text-[11px] text-emerald-700">Premium Status</div>
+            <div id="adminProStatus" class="text-lg font-extrabold text-amber-700 mt-1">Inactive</div>
+          </div>
+          <div class="p-3 rounded-xl border border-emerald-200 col-span-2 sm:col-span-1">
+            <div class="text-[11px] text-emerald-700">Registered Accounts</div>
+            <div id="adminUsersCount" class="text-2xl font-extrabold text-emerald-950 mt-0.5">0</div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 mb-2">Role Management & Teacher Verification</h4>
+          <div id="adminUsersQueue" class="space-y-2 text-xs"></div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 mb-2">Activity Log</h4>
+          <div id="adminLogList" class="max-h-48 overflow-y-auto space-y-2 border border-emerald-200 rounded-xl p-3 bg-emerald-50/40 text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: VERIFIED CERTIFICATE                               -->
+  <!-- ========================================================= -->
+  <div id="certificateModal" class="fixed inset-0 z-50 bg-emerald-950/75 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="w-full max-w-xl bg-white rounded-2xl shadow-2xl border-4 border-amber-400/80 p-8 text-center fade-in relative">
+      <button onclick="closeModal('certificateModal')" class="absolute top-4 right-4 text-emerald-700 hover:text-emerald-950">✕</button>
+      <div class="w-12 h-12 mx-auto rounded-xl obsidian-gradient border border-amber-400 flex items-center justify-center mb-3">
+        <span class="text-xl font-extrabold text-amber-300">S</span>
+      </div>
+      <div class="text-[11px] uppercase tracking-[0.25em] text-amber-800 font-bold">Certificate of Completion</div>
+      <h3 class="text-2xl font-extrabold text-emerald-950 mt-2">Skillswap Executive Track</h3>
+      <p class="text-xs text-emerald-700 mt-3">This certifies that</p>
+      <div id="certUserName" class="text-2xl font-extrabold text-emerald-950 mt-1 border-b border-emerald-200 pb-2 inline-block px-8">Enter your name</div>
+      <p class="text-xs text-emerald-700 mt-3">has successfully completed the final assessment for</p>
+      <div id="certCourseName" class="text-lg font-bold text-emerald-800 mt-1">Course Title</div>
+      <div id="certDate" class="text-[11px] text-emerald-600 mt-4">Issued on</div>
+      <div class="mt-6 flex justify-center gap-3">
+        <button onclick="window.print()" class="px-5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800">Print / Save PDF</button>
+        <button onclick="closeModal('certificateModal')" class="px-5 py-2 rounded-xl border border-emerald-300 text-emerald-900 text-xs font-semibold hover:bg-emerald-50">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC                                         -->
+  <!-- ========================================================= -->
+  <script>
+    const ADMIN_EMAIL = 'rkishore112006@gmail.com';
+    const UPI_NUMBER = '6382081790';
+    const SESSION_COOKIE_NAME = 'skillswap_auth_token';
+    const SESSION_STORAGE_KEY = 'skillswap_session_token';
+    const FREE_COURSE_IDS = new Set(['java', 'sql']);
+
+    const TIER_DETAILS = {
+      '499': { label: '₹499 — 1 Month Only (Weekly Live + Certificate)', price: 499, durationDays: 30 },
+      '999': { label: '₹999 — Career & Interview + Daily Live + Certificate', price: 999, durationDays: 90 }
+    };
+
+    const COURSES = [
+      { id: 'java', title: 'Java', cat: 'Technical', tag: 'Free Batch', desc: 'Free Batch: JVM architecture, collections, concurrency, and Spring fundamentals.' },
+      { id: 'sql', title: 'SQL', cat: 'Technical', tag: 'Free Batch', desc: 'Free Batch: Joins, window functions, indexing, query tuning, and schema design.' },
+      { id: 'python', title: 'Python', cat: 'Technical', tag: 'Core Language', desc: 'Syntax, data structures, OOP, automation, and production scripting.' },
+      { id: 'javascript', title: 'JavaScript', cat: 'Technical', tag: 'Web & Full-Stack', desc: 'ES6+, async/await, closures, DOM engineering, and modern APIs.' },
+      { id: 'cpp', title: 'C++', cat: 'Technical', tag: 'Systems', desc: 'Pointers, STL containers, memory management, and high performance.' },
+      { id: 'c', title: 'C', cat: 'Technical', tag: 'Low-Level Core', desc: 'Memory layout, pointers, structs, and systems programming basics.' },
+      { id: 'csharp', title: 'C#', cat: 'Technical', tag: '.NET Ecosystem', desc: 'Modern C#, LINQ, async patterns, and enterprise backend services.' },
+      { id: 'typescript', title: 'TypeScript', cat: 'Technical', tag: 'Typed Web', desc: 'Generics, utility types, strict type safety, and scalable codebases.' },
+      { id: 'go', title: 'Go (Golang)', cat: 'Technical', tag: 'Cloud Native', desc: 'Goroutines, channels, microservices, and concurrent networking.' },
+      { id: 'rust', title: 'Rust', cat: 'Technical', tag: 'Memory Safety', desc: 'Ownership, borrowing, lifetimes, and zero-cost abstractions.' },
+      { id: 'kotlin', title: 'Kotlin', cat: 'Technical', tag: 'Android & JVM', desc: 'Coroutines, null safety, and modern Android app architecture.' },
+      { id: 'swift', title: 'Swift', cat: 'Technical', tag: 'iOS Ecosystem', desc: 'Protocols, optionals, SwiftUI patterns, and Apple development.' },
+      { id: 'php', title: 'PHP', cat: 'Technical', tag: 'Web Backend', desc: 'Modern PHP 8, REST APIs, security practices, and MVC design.' },
+      { id: 'ruby', title: 'Ruby', cat: 'Technical', tag: 'Rapid Web', desc: 'Idiomatic Ruby, metaprogramming, and clean backend architecture.' },
+      { id: 'r', title: 'R', cat: 'Technical', tag: 'Statistical Computing', desc: 'Data frames, statistical modeling, and visual analytics.' },
+      { id: 'bash', title: 'Bash / Shell', cat: 'Technical', tag: 'DevOps & CLI', desc: 'Automation scripts, pipelines, permissions, and server ops.' },
+      { id: 'finance', title: 'Corporate Finance', cat: 'Business', tag: 'Finance', desc: 'Valuation, financial statements, budgeting, and capital allocation.' },
+      { id: 'marketing', title: 'Digital Marketing', cat: 'Business', tag: 'Growth', desc: 'Funnel analytics, SEO, paid acquisition, and brand positioning.' },
+      { id: 'management', title: 'Operations Management', cat: 'Business', tag: 'Operations', desc: 'Supply chains, KPI frameworks, lean processes, and execution.' },
+      { id: 'sales', title: 'B2B Sales Strategy', cat: 'Business', tag: 'Revenue', desc: 'Pipeline management, enterprise negotiation, and account growth.' },
+      { id: 'accounting', title: 'Managerial Accounting', cat: 'Business', tag: 'Accounting', desc: 'Cost analysis, break-even modeling, and executive reporting.' },
+      { id: 'startup-plan', title: 'Startup Business Plan', cat: 'Plans', tag: 'Venture', desc: 'Market sizing, unit economics, and investor-ready pitch decks.' },
+      { id: 'product-roadmap', title: 'Product Roadmap Strategy', cat: 'Plans', tag: 'Product', desc: 'Prioritization frameworks, OKRs, and cross-functional delivery.' },
+      { id: 'career-plan', title: 'Executive Career Plan', cat: 'Plans', tag: 'Leadership', desc: 'Skill mapping, portfolio positioning, and leadership readiness.' },
+      { id: 'export-plan', title: 'International Trade Plan', cat: 'Plans', tag: 'Global Trade', desc: 'Market entry, compliance checklists, logistics, and buyer sourcing.' }
+    ];
+
+    function isCourseFree(courseId) {
+      return FREE_COURSE_IDS.has(courseId);
+    }
+
+    function hasCourseAccess(courseId) {
+      return isCourseFree(courseId) || state.isPro || state.user?.role === 'Teacher';
+    }
+
+    const DEFAULT_TEACHER_DATA = {
+      myCourses: [
+        { id: 'java', title: 'Java', batch: 'Free Batch — Open Access' },
+        { id: 'sql', title: 'SQL', batch: 'Free Batch — Open Access' }
+      ],
+      students: [
+        { name: 'Ananya Sharma', course: 'Python', plan: '₹999 Career & Daily Live', progress: '75%' },
+        { name: 'Karthik Nair', course: 'SQL', plan: 'Free Batch', progress: '60%' },
+        { name: 'Meera Krishnan', course: 'Java', plan: 'Free Batch', progress: '90%' }
+      ],
+      liveClasses: [
+        { topic: 'Python Async & Production Patterns', date: '2026-12-20 19:00', cadence: 'Weekly Live Class (₹499 Track)' },
+        { topic: 'Mock Technical Interview & System Design', date: '2026-12-18 20:00', cadence: 'Daily Once Live Class (₹999 Track)' }
+      ],
+      assignments: [
+        { title: 'Build a CLI Task & Expense Tracker', course: 'Python', due: '2026-12-24', submissions: 2 },
+        { title: 'Relational Schema & Window Functions Lab', course: 'SQL', due: '2026-12-26', submissions: 1 }
+      ],
+      attendance: [
+        { name: 'Ananya Sharma', course: 'Python', status: 'Present' },
+        { name: 'Karthik Nair', course: 'SQL', status: 'Present' },
+        { name: 'Meera Krishnan', course: 'Java', status: 'Present' }
+      ],
+      earnings: {
+        total: 14470,
+        pending: 4990,
+        payouts: [
+          { id: 'PAY-1042', date: '2026-12-01', amount: '₹9,480', status: 'Settled to 6382081790' }
+        ]
+      },
+      issuedCerts: ['Meera Krishnan — Java']
+    };
+
+    const BLOCKED_WORDS = [
+      'fuck','shit','bitch','asshole','bastard','idiot','stupid','dumb','slut','whore',
+      'punda','otha','thevdiya','baadu','loosu','naayi','mairu','chutiya','madarchod','bhenchod','gaandu','harami'
+    ];
+    const BLOCKED_EMOJIS = ['🖕','💩','🤬','🔞','🍆','🍑'];
+
+    const state = {
+      user: null,
+      registeredUsers: JSON.parse(localStorage.getItem('skillswap_users') || '[]'),
+      isPro: localStorage.getItem('skillswap_is_pro') === 'true',
+      activeTier: localStorage.getItem('skillswap_pro_tier') || '499',
+      pendingCourseId: null,
+      activeCourseId: null,
+      activeCategory: 'all',
+      activeTeacherTab: 'courses',
+      teacherData: JSON.parse(localStorage.getItem('skillswap_teacher_data') || 'null') || structuredClone(DEFAULT_TEACHER_DATA),
+      enrolledCourses: JSON.parse(localStorage.getItem('skillswap_enrolled_courses') || '["java","sql"]'),
+      earnedCertificates: JSON.parse(localStorage.getItem('skillswap_earned_certs') || '[]'),
+      submittedAssignments: JSON.parse(localStorage.getItem('skillswap_submitted_assignments') || '{}'),
+      adminLogs: JSON.parse(localStorage.getItem('skillswap_admin_logs') || '[]'),
+      chat: JSON.parse(localStorage.getItem('skillswap_student_chat') || '[]')
+    };
+
+    function hashPassword(password, saltHex) {
+      const salt = saltHex || Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b => b.toString(16).padStart(2, '0')).join('');
+      const input = `${salt}:${password}`;
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < input.length; i++) {
+        const ch = input.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = Math.imul(h2 ^ ch, 0x85ebca6b);
+      }
+      const digest = `${(h1 >>> 0).toString(16).padStart(8, '0')}${(h2 >>> 0).toString(16).padStart(8, '0')}`;
+      return `v1$${salt}$${digest}`;
+    }
+
+    function verifyPassword(password, storedHash) {
+      if (!storedHash || !storedHash.startsWith('v1$')) return false;
+      const parts = storedHash.split('$');
+      if (parts.length !== 3) return false;
+      return hashPassword(password, parts[1]) === storedHash;
+    }
+
+    function setAuthCookie(token, maxAgeSeconds) {
+      document.cookie = `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; Max-Age=${maxAgeSeconds}; Path=/; SameSite=Lax`;
+    }
+
+    function getAuthCookie() {
+      const match = document.cookie.split('; ').find(row => row.startsWith(`${SESSION_COOKIE_NAME}=`));
+      return match ? decodeURIComponent(match.split('=')[1]) : null;
+    }
+
+    function clearAuthCookie() {
+      document.cookie = `${SESSION_COOKIE_NAME}=; Max-Age=0; Path=/; SameSite=Lax`;
+    }
+
+    function createAuthSession(user, rememberMe) {
+      const ttlSeconds = rememberMe ? 30 * 24 * 60 * 60 : 12 * 60 * 60;
+      const expiresAt = Date.now() + ttlSeconds * 1000;
+      const payload = btoa(JSON.stringify({ email: user.email, exp: expiresAt, rem: !!rememberMe }));
+      const token = `tok_${payload}`;
+
+      setAuthCookie(token, ttlSeconds);
+      if (rememberMe) {
+        localStorage.setItem(SESSION_STORAGE_KEY, token);
+        sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      } else {
+        sessionStorage.setItem(SESSION_STORAGE_KEY, token);
+        localStorage.removeItem(SESSION_STORAGE_KEY);
+      }
+    }
+
+    function restoreRememberedSession() {
+      const token = getAuthCookie() || sessionStorage.getItem(SESSION_STORAGE_KEY) || localStorage.getItem(SESSION_STORAGE_KEY);
+      if (!token || !token.startsWith('tok_')) return null;
+      try {
+        const parsed = JSON.parse(atob(token.slice(4)));
+        if (!parsed.exp || Date.now() > parsed.exp) {
+          clearAuthCookie();
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+          sessionStorage.removeItem(SESSION_STORAGE_KEY);
+          return null;
+        }
+        const found = state.registeredUsers.find(u => u.email.toLowerCase() === (parsed.email || '').toLowerCase());
+        if (!found) return null;
+        const { passwordHash, ...safeUser } = found;
+        return safeUser;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveTeacherData() {
+      localStorage.setItem('skillswap_teacher_data', JSON.stringify(state.teacherData));
+    }
+
+    function checkModerationFilter(text) {
+      const lower = text.toLowerCase();
+      for (const word of BLOCKED_WORDS) {
+        const re = new RegExp(`\\b${word}\\b`, 'i');
+        if (re.test(lower)) return { ok: false, reason: 'Message blocked: inappropriate language is not permitted.' };
+      }
+      for (const emo of BLOCKED_EMOJIS) {
+        if (text.includes(emo)) return { ok: false, reason: 'Message blocked: inappropriate emojis are not permitted.' };
+      }
+      return { ok: true };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 3200);
+    }
+
+    function resetAuthForms() {
+      document.getElementById('registerForm')?.reset();
+      document.getElementById('loginForm')?.reset();
+      document.getElementById('forgotPasswordForm')?.reset();
+      toggleTeacherRegFields();
+    }
+
+    function switchAuthView(view) {
+      resetAuthForms();
+      const reg = document.getElementById('view-register');
+      const log = document.getElementById('view-login');
+      const forg = document.getElementById('view-forgot');
+      reg?.classList.add('hidden');
+      log?.classList.add('hidden');
+      forg?.classList.add('hidden');
+      if (view === 'login') log?.classList.remove('hidden');
+      else if (view === 'forgot') forg?.classList.remove('hidden');
+      else reg?.classList.remove('hidden');
+    }
+
+    function toggleTeacherRegFields() {
+      const roleEl = document.getElementById('regRole');
+      const box = document.getElementById('teacherRegFields');
+      if (!roleEl || !box) return;
+      if (roleEl.value === 'Teacher') box.classList.remove('hidden');
+      else box.classList.add('hidden');
+    }
+
+    function trackAdminEvent(eventType, details) {
+      const entry = { time: new Date().toLocaleString(), event: eventType, details };
+      state.adminLogs.unshift(entry);
+      localStorage.setItem('skillswap_admin_logs', JSON.stringify(state.adminLogs));
+      updateAdminBadge();
+      try {
+        fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ _subject: `Skillswap Alert: ${eventType}`, event: eventType, details, timestamp: entry.time })
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    function updateAdminBadge() {
+      const badge = document.getElementById('adminCountBadge');
+      if (badge) badge.textContent = state.adminLogs.length;
+    }
+
+    function updateUIForUser() {
+      const name = state.user?.name?.trim() || 'Enter your name';
+      const role = state.user?.role || 'Student';
+      const headerNameEl = document.getElementById('headerUserName');
+      const headerRoleEl = document.getElementById('headerRoleBadge');
+      const greetingNameEl = document.getElementById('greetingName');
+      const greetingRoleEl = document.getElementById('greetingRole');
+      const videoNameEl = document.getElementById('videoUserName');
+      const certNameEl = document.getElementById('certUserName');
+
+      if (headerNameEl) headerNameEl.textContent = name;
+      if (headerRoleEl) headerRoleEl.textContent = role === 'Teacher' ? 'Expert / Teacher' : 'Student';
+      if (greetingNameEl) greetingNameEl.textContent = `Hello, ${name}`;
+      if (greetingRoleEl) greetingRoleEl.textContent = `${role} Dashboard`;
+      if (videoNameEl) videoNameEl.textContent = name;
+      if (certNameEl) certNameEl.textContent = name;
+
+      const planBtn = document.getElementById('headerPlanBtn');
+      if (planBtn) {
+        if (state.isPro) {
+          const t = TIER_DETAILS[state.activeTier] || TIER_DETAILS['499'];
+          planBtn.textContent = `Premium ₹${t.price}`;
+          planBtn.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-950 text-xs font-bold shrink-0 transition';
+        } else {
+          planBtn.textContent = 'Premium Plan';
+          planBtn.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold shrink-0 transition';
+        }
+      }
+      const cwBadge = document.getElementById('cwAccessBadge');
+      if (cwBadge) {
+        if (isCourseFree(state.activeCourseId)) {
+          cwBadge.textContent = 'Free Batch • Open Access';
+          cwBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-[11px] font-bold';
+        } else if (state.isPro || role === 'Teacher') {
+          cwBadge.textContent = 'Premium Unlocked';
+          cwBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-[11px] font-bold';
+        } else {
+          cwBadge.textContent = 'Preview Mode (Premium Required)';
+          cwBadge.className = 'px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-[11px] font-bold';
+        }
+      }
+      updateAdminBadge();
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result || '');
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const role = document.getElementById('regRole').value;
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const password = document.getElementById('regPassword').value;
+      if (!name || !email || password.length < 6) return;
+
+      const qualification = document.getElementById('regQual')?.value.trim() || '';
+      const skills = document.getElementById('regSkills')?.value.trim() || '';
+      const experience = document.getElementById('regExp')?.value.trim() || '';
+      const photoFile = document.getElementById('regPhoto')?.files?.[0];
+      const certFile = document.getElementById('regCert')?.files?.[0];
+      const photoData = role === 'Teacher' ? await readFileAsDataUrl(photoFile) : '';
+      const certName = role === 'Teacher' && certFile ? certFile.name : '';
+
+      const existingIdx = state.registeredUsers.findIndex(u => u.email === email);
+      const userObj = {
+        name,
+        email,
+        passwordHash: hashPassword(password),
+        role,
+        qualification,
+        skills,
+        experience,
+        photoData,
+        certName,
+        approved: role === 'Student' ? true : false
+      };
+      if (existingIdx >= 0) state.registeredUsers[existingIdx] = userObj;
+      else state.registeredUsers.push(userObj);
+
+      localStorage.setItem('skillswap_users', JSON.stringify(state.registeredUsers));
+      trackAdminEvent(
+        role === 'Teacher' ? 'Teacher Registration Pending' : 'Student Registered',
+        `${name} (${email}) — ${role}${skills ? ` | Skills: ${skills}` : ''}`
+      );
+      showToast(role === 'Teacher'
+        ? 'Teacher registration submitted! Admin approval unlocks the Teacher Dashboard.'
+        : 'Student account created! Please sign in.'
+      );
+      switchAuthView('login');
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const rememberMe = !!document.getElementById('rememberMeCheckbox')?.checked;
+
+      const found = state.registeredUsers.find(u => u.email.toLowerCase() === email);
+      if (!found || !verifyPassword(password, found.passwordHash)) {
+        showToast('Invalid email ID or password.');
+        return;
+      }
+
+      if (found.role === 'Teacher' && !found.approved) {
+        showToast('Your Teacher account is awaiting Admin verification approval.');
+        return;
+      }
+
+      const { passwordHash, ...safeUser } = found;
+      state.user = safeUser;
+      createAuthSession(safeUser, rememberMe);
+      trackAdminEvent('User Login', `${safeUser.name} (${safeUser.email}) — ${safeUser.role} (RememberMe: ${rememberMe})`);
+      resetAuthForms();
+      enterApp();
+    });
+
+    document.getElementById('forgotPasswordForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
+      const newPass = document.getElementById('forgotNewPassword').value;
+      const confirmPass = document.getElementById('forgotConfirmPassword').value;
+
+      if (newPass.length < 6 || newPass !== confirmPass) {
+        showToast('Passwords must match and be at least 6 characters.');
+        return;
+      }
+
+      const idx = state.registeredUsers.findIndex(u => u.email.toLowerCase() === email);
+      if (idx === -1) {
+        showToast('No account found with that email address.');
+        return;
+      }
+
+      state.registeredUsers[idx].passwordHash = hashPassword(newPass);
+      localStorage.setItem('skillswap_users', JSON.stringify(state.registeredUsers));
+      trackAdminEvent('Password Reset', `Updated password for ${email}`);
+      showToast('Password reset successful! Please sign in with your new password.');
+      switchAuthView('login');
+    });
+
+    function enterApp() {
+      document.getElementById('authContainer').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      updateUIForUser();
+      renderChat();
+      redirectByRole();
+    }
+
+    function redirectByRole() {
+      const role = state.user?.role;
+      if (role === 'Teacher' && state.user?.approved) {
+        openTeacherDashboard();
+      } else {
+        document.getElementById('teacherDashboardView').classList.add('hidden');
+        document.getElementById('courseView').classList.add('hidden');
+        document.getElementById('dashboardView').classList.remove('hidden');
+        setStudentTab('overview');
+        renderStudentDashboard();
+      }
+    }
+
+    function logout() {
+      state.user = null;
+      clearAuthCookie();
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('authContainer').classList.remove('hidden');
+      switchAuthView('login');
+      showToast('Signed out and cleared saved session.');
+    }
+
+    function openTeacherDashboard() {
+      if (state.user?.role !== 'Teacher' || !state.user?.approved) {
+        showToast('Teacher Dashboard is restricted to verified Teachers.');
+        return;
+      }
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('courseView').classList.add('hidden');
+      document.getElementById('teacherDashboardView').classList.remove('hidden');
+
+      const u = state.user || {};
+      document.getElementById('tdName').textContent = u.name || 'Expert Teacher';
+      document.getElementById('tdQualificationBadge').textContent = u.qualification || 'Verified Educator';
+      document.getElementById('tdMeta').textContent = `Skills: ${u.skills || 'All Tracks'} • Experience: ${u.experience || 'Experienced Mentor'}`;
+      document.getElementById('tpNameInput').value = u.name || '';
+      document.getElementById('tpQualInput').value = u.qualification || '';
+      document.getElementById('tpSkillsInput').value = u.skills || '';
+      document.getElementById('tpExpInput').value = u.experience || '';
+
+      const initialsBox = document.getElementById('tdAvatarBox');
+      if (u.photoData) {
+        initialsBox.innerHTML = `<img src="${u.photoData}" alt="Teacher Photo" class="w-full h-full object-cover" />`;
+      } else {
+        const initials = (u.name || 'T').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        initialsBox.innerHTML = `<span>${initials}</span>`;
+      }
+
+      const sel = document.getElementById('tdCourseSelect');
+      sel.innerHTML = COURSES.map(c => `<option value="${c.id}">${c.title} (${isCourseFree(c.id) ? 'Free Batch' : c.tag})</option>`).join('');
+
+      setTeacherTab(state.activeTeacherTab || 'courses');
+      renderTeacherSections();
+    }
+
+    function setStudentTab(tab) {
+      document.querySelectorAll('.sd-tab').forEach(btn => {
+        if (btn.dataset.stab === tab) {
+          btn.className = 'sd-tab px-3 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white text-left shrink-0 transition';
+        } else {
+          btn.className = 'sd-tab px-3 py-2 rounded-xl text-xs font-semibold text-emerald-900 hover:bg-emerald-50 text-left shrink-0 transition';
+        }
+      });
+      document.querySelectorAll('.sd-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById(`sdPanel-${tab}`);
+      if (panel) panel.classList.remove('hidden');
+      renderStudentDashboard();
+    }
+
+    function renderStudentDashboard() {
+      const u = state.user || {};
+      const name = u.name || 'Student Name';
+      document.getElementById('sdSidebarName').textContent = name;
+      document.getElementById('sdSidebarEmail').textContent = u.email || 'student@skillswap.edu';
+      document.getElementById('sdSidebarInitials').textContent = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'S';
+      document.getElementById('sdProfName').textContent = name;
+      document.getElementById('sdProfEmail').textContent = u.email || '-';
+
+      const enrolled = state.enrolledCourses || ['java', 'sql'];
+      const avgProg = enrolled.length ? Math.min(100, 45 + enrolled.length * 12) : 0;
+      const earnedCerts = state.earnedCertificates || [];
+
+      document.getElementById('sdStatEnrolled').textContent = enrolled.length;
+      document.getElementById('sdStatProgress').textContent = `${avgProg}%`;
+      document.getElementById('sdStatAttendance').textContent = '92%';
+      document.getElementById('sdStatCerts').textContent = earnedCerts.length;
+
+      document.getElementById('spNameInput').value = name;
+      document.getElementById('spEmailInput').value = u.email || '';
+      document.getElementById('spGoalInput').value = u.learningGoal || 'Skill Mastery & Career Growth';
+      document.getElementById('spCityInput').value = u.city || 'Chennai';
+
+      renderCourses();
+
+      document.getElementById('sdEnrolledList').innerHTML = enrolled.map((id, idx) => {
+        const c = COURSES.find(x => x.id === id) || { id, title: id, desc: 'Skill course' };
+        const pct = Math.min(100, 50 + idx * 18);
+        return `
+          <div class="p-4 rounded-2xl border border-emerald-200/80 bg-emerald-50/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-extrabold text-emerald-950">${c.title} ${isCourseFree(c.id) ? '<span class="ml-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px]">Free Batch</span>' : ''}</h4>
+                <span class="text-xs font-bold text-emerald-700">${pct}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-emerald-100 mt-2 overflow-hidden">
+                <div class="h-full bg-emerald-600 rounded-full" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <button onclick="openCourse('${c.id}')" class="mt-3 text-xs font-bold text-emerald-800 hover:underline self-start">Continue Course →</button>
+          </div>`;
+      }).join('');
+
+      document.getElementById('sdAttendanceList').innerHTML = [
+        { date: '2026-12-16', session: 'Java Free Batch — JVM & OOP', status: 'Present' },
+        { date: '2026-12-14', session: 'SQL Free Batch — Joins & Tuning', status: 'Present' },
+        { date: '2026-12-11', session: 'Problem Solving Workshop', status: 'Present' }
+      ].map(r => `
+        <div class="p-3 rounded-xl border border-emerald-100 bg-emerald-50/40 flex items-center justify-between">
+          <div><span class="font-bold text-emerald-950">${r.session}</span> • <span class="text-emerald-700">${r.date}</span></div>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-200/70 text-emerald-900 font-bold">${r.status}</span>
+        </div>`).join('');
+
+      const assignments = state.teacherData.assignments || [];
+      const submittedMap = state.submittedAssignments || {};
+      document.getElementById('sdAssignmentsList').innerHTML = assignments.map((a, i) => {
+        const done = submittedMap[i];
+        return `
+          <div class="p-4 rounded-xl border border-emerald-200/80 bg-emerald-50/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold text-emerald-950">${a.title}</div>
+              <div class="text-xs text-emerald-700">${a.course} • Due: ${a.due}</div>
+            </div>
+            ${done
+              ? `<span class="px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold">Submitted</span>`
+              : `<button onclick="submitStudentAssignment(${i})" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Submit Assignment</button>`
+            }
+          </div>`;
+      }).join('');
+
+      document.getElementById('sdLiveClassesList').innerHTML = (state.teacherData.liveClasses || []).map(lc => `
+        <div class="p-4 rounded-2xl border border-emerald-200/80 bg-emerald-50/30 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold text-emerald-700">${lc.cadence}</div>
+            <div class="text-sm font-extrabold text-emerald-950 mt-0.5">${lc.topic}</div>
+            <div class="text-xs text-emerald-700/80 mt-0.5">${lc.date}</div>
+          </div>
+          <button onclick="openVideoModal()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shrink-0">Join Class</button>
+        </div>`).join('');
+
+      document.getElementById('sdCertificatesList').innerHTML = earnedCerts.length
+        ? earnedCerts.map(cert => `
+          <div class="p-4 rounded-2xl border border-amber-300 bg-amber-50/40 flex items-center justify-between">
+            <div>
+              <div class="text-sm font-extrabold text-emerald-950">${cert.course}</div>
+              <div class="text-xs text-emerald-700">Issued: ${cert.date}</div>
+            </div>
+            <button onclick="openCertificateModal('${cert.course}')" class="px-3 py-1.5 rounded-lg gold-gradient text-emerald-950 text-xs font-extrabold">View</button>
+          </div>`).join('')
+        : `<div class="col-span-full text-xs text-emerald-800/75 p-4 rounded-xl bg-emerald-50/50 border border-emerald-100">Complete a course and score 14/20 or higher on the final assessment to earn your certificate.</div>`;
+
+      const t = TIER_DETAILS[state.activeTier] || TIER_DETAILS['499'];
+      document.getElementById('sdSubStatusText').textContent = state.isPro
+        ? `Active Plan: ${t.label} (UPI: ${UPI_NUMBER})`
+        : 'Free Batch (Java & SQL) active. Upgrade to Premium to unlock all 25 tracks.';
+      document.getElementById('sdPaymentHistory').innerHTML = state.isPro
+        ? `<div class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/50 flex items-center justify-between"><span class="font-bold text-emerald-950">${t.label}</span><span class="font-extrabold text-emerald-800">Paid via UPI ${UPI_NUMBER}</span></div>`
+        : `<div class="text-emerald-700/75">No payments recorded yet.</div>`;
+
+      document.getElementById('sdNotificationsList').innerHTML = [
+        'Java & SQL are at the top in the Free Batch!',
+        'Peer study rooms are open in Student Chat.'
+      ].map(n => `<div class="p-3 rounded-xl border border-emerald-100 bg-emerald-50/40 text-emerald-950">${n}</div>`).join('');
+
+      document.getElementById('sdHistoryList').innerHTML = enrolled.map(id => {
+        const c = COURSES.find(x => x.id === id);
+        return `<div class="p-3 rounded-xl border border-emerald-100 bg-emerald-50/40 text-emerald-900">Studied <strong>${c ? c.title : id}</strong> module</div>`;
+      }).join('');
+    }
+
+    document.getElementById('studentProfileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!state.user) return;
+      state.user.name = document.getElementById('spNameInput').value.trim() || state.user.name;
+      state.user.learningGoal = document.getElementById('spGoalInput').value.trim();
+      state.user.city = document.getElementById('spCityInput').value.trim();
+      const idx = state.registeredUsers.findIndex(u => u.email.toLowerCase() === state.user.email.toLowerCase());
+      if (idx >= 0) {
+        state.registeredUsers[idx] = { ...state.registeredUsers[idx], ...state.user };
+        localStorage.setItem('skillswap_users', JSON.stringify(state.registeredUsers));
+      }
+      updateUIForUser();
+      renderStudentDashboard();
+      showToast('Student profile saved.');
+    });
+
+    function submitStudentAssignment(index) {
+      state.submittedAssignments = state.submittedAssignments || {};
+      state.submittedAssignments[index] = true;
+      localStorage.setItem('skillswap_submitted_assignments', JSON.stringify(state.submittedAssignments));
+      renderStudentDashboard();
+      showToast('Assignment submitted!');
+    }
+
+    function setTeacherTab(tab) {
+      state.activeTeacherTab = tab;
+      document.querySelectorAll('.td-tab').forEach(btn => {
+        if (btn.dataset.ttab === tab) {
+          btn.className = 'td-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white shadow-sm text-left shrink-0 transition';
+        } else {
+          btn.className = 'td-tab px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-50 text-left shrink-0 transition';
+        }
+      });
+      document.querySelectorAll('.td-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById(`tdPanel-${tab}`);
+      if (panel) panel.classList.remove('hidden');
+    }
+
+    function renderTeacherSections() {
+      state.teacherData.skills = state.teacherData.skills || [
+        { name: state.user?.skills || 'Java & SQL', level: 'Expert Mentor' }
+      ];
+      state.teacherData.lessons = state.teacherData.lessons || [
+        { title: 'Module 1: Core Architecture', note: 'Foundational walkthrough & practice checklist' }
+      ];
+
+      document.getElementById('tdStatCourses').textContent = state.teacherData.myCourses.length;
+      document.getElementById('tdStatStudents').textContent = state.teacherData.students.length;
+      document.getElementById('tdStatLive').textContent = state.teacherData.liveClasses.length;
+      document.getElementById('tdStatEarnings').textContent = `₹${state.teacherData.earnings.total.toLocaleString()}`;
+
+      document.getElementById('tdSkillsList').innerHTML = state.teacherData.skills.map((sk, i) => `
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-950">
+          ${sk.name} <span class="text-[10px] text-emerald-700 font-semibold">(${sk.level})</span>
+          <button onclick="removeTeacherSkill(${i})" class="text-rose-600 hover:text-rose-800">✕</button>
+        </span>`).join('');
+
+      document.getElementById('tdLessonsList').innerHTML = state.teacherData.lessons.map(ls => `
+        <div class="p-3 rounded-xl border border-emerald-100 bg-emerald-50/40">
+          <div class="font-bold text-emerald-950">${ls.title}</div>
+          <div class="text-emerald-700 mt-0.5">${ls.note}</div>
+        </div>`).join('');
+
+      document.getElementById('tdMyCoursesList').innerHTML = state.teacherData.myCourses.map((mc, i) => `
+        <div class="bg-white rounded-2xl border border-emerald-200/80 p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="px-2 py-0.5 rounded-md ${isCourseFree(mc.id) ? 'bg-emerald-700 text-white' : 'bg-emerald-100 text-emerald-900'} text-[10px] font-bold">${isCourseFree(mc.id) ? 'Free Batch' : 'Active Course'}</span>
+            <h4 class="text-base font-extrabold text-emerald-950 mt-2">${mc.title}</h4>
+            <p class="text-xs text-emerald-700/80 mt-0.5">${mc.batch}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-emerald-50 flex items-center justify-between">
+            <button onclick="openCourse('${mc.id}')" class="text-xs font-bold text-emerald-800 hover:underline">Open Material →</button>
+            <button onclick="removeTeacherCourse(${i})" class="text-[11px] text-rose-600 font-semibold hover:underline">Remove</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('tdStudentsBody').innerHTML = state.teacherData.students.map((s, idx) => `
+        <tr>
+          <td class="py-3 pr-3 font-bold text-emerald-950">${s.name}</td>
+          <td class="py-3 px-3 text-emerald-800">${s.course}</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-bold">${s.plan}</span></td>
+          <td class="py-3 px-3 font-bold text-emerald-700">${s.progress}</td>
+          <td class="py-3 pl-3"><button onclick="bumpStudentProgress(${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-[11px] font-bold">+10%</button></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('tdLiveClassesList').innerHTML = state.teacherData.liveClasses.map((lc, i) => `
+        <div class="bg-white rounded-2xl border border-emerald-200/80 p-4 shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-bold text-emerald-700">${lc.cadence}</div>
+            <h4 class="text-sm font-extrabold text-emerald-950 mt-0.5">${lc.topic}</h4>
+            <div class="text-xs text-emerald-700/80 mt-0.5">${lc.date}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="openVideoModal()" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Start</button>
+            <button onclick="removeLiveClass(${i})" class="text-xs text-rose-600 hover:underline">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('tdAssignmentsList').innerHTML = state.teacherData.assignments.map((a, i) => `
+        <div class="bg-white rounded-2xl border border-emerald-200/80 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="text-sm font-extrabold text-emerald-950">${a.title}</h4>
+            <div class="text-xs text-emerald-700/80 mt-0.5">${a.course} • Due: ${a.due} • Submissions: ${a.submissions}</div>
+          </div>
+          <button onclick="evaluateAssignment(${i})" class="px-3.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold self-start sm:self-auto">Evaluate Submission</button>
+        </div>
+      `).join('');
+
+      document.getElementById('tdAttendanceList').innerHTML = state.teacherData.attendance.map((att, i) => `
+        <div class="bg-white rounded-xl border border-emerald-200/80 p-3.5 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-emerald-950">${att.name}</span>
+            <span class="text-xs text-emerald-700 ml-2">(${att.course})</span>
+          </div>
+          <button onclick="toggleAttendance(${i})" class="px-3 py-1 rounded-full text-xs font-bold ${att.status === 'Present' ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">
+            ${att.status}
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('tdTotalEarnings').textContent = `₹${state.teacherData.earnings.total.toLocaleString()}`;
+      document.getElementById('tdPendingPayout').textContent = `₹${state.teacherData.earnings.pending.toLocaleString()}`;
+      document.getElementById('tdPayoutHistory').innerHTML = state.teacherData.earnings.payouts.map(p => `
+        <div class="p-3 rounded-xl bg-emerald-50/50 border border-emerald-100 flex items-center justify-between">
+          <div><span class="font-bold text-emerald-950">${p.id}</span> • <span class="text-emerald-700">${p.date}</span></div>
+          <div class="font-extrabold text-emerald-800">${p.amount} <span class="text-[11px] font-normal text-emerald-700">(${p.status})</span></div>
+        </div>
+      `).join('');
+
+      document.getElementById('tdCertificatesList').innerHTML = state.teacherData.students.map(s => {
+        const label = `${s.name} — ${s.course}`;
+        const issued = state.teacherData.issuedCerts.includes(label);
+        return `
+          <div class="bg-white rounded-2xl border border-emerald-200/80 p-4 shadow-sm flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-extrabold text-emerald-950">${s.name}</div>
+              <div class="text-xs text-emerald-700/80">${s.course} • Progress: ${s.progress}</div>
+            </div>
+            ${issued
+              ? `<span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">Issued</span>`
+              : `<button onclick="issueStudentCert('${s.name}','${s.course}')" class="px-3.5 py-1.5 rounded-lg gold-gradient text-emerald-950 text-xs font-extrabold">Issue Certificate</button>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('teacherProfileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!state.user) return;
+      state.user.name = document.getElementById('tpNameInput').value.trim() || state.user.name;
+      state.user.qualification = document.getElementById('tpQualInput').value.trim();
+      state.user.skills = document.getElementById('tpSkillsInput').value.trim();
+      state.user.experience = document.getElementById('tpExpInput').value.trim();
+      const idx = state.registeredUsers.findIndex(u => u.email.toLowerCase() === state.user.email.toLowerCase());
+      if (idx >= 0) {
+        state.registeredUsers[idx] = { ...state.registeredUsers[idx], ...state.user };
+        localStorage.setItem('skillswap_users', JSON.stringify(state.registeredUsers));
+      }
+      updateUIForUser();
+      openTeacherDashboard();
+      showToast('Teacher profile updated.');
+    });
+
+    document.getElementById('addTeacherSkillForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('tdSkillNameInput').value.trim();
+      const level = document.getElementById('tdSkillLevelInput').value.trim();
+      if (!name || !level) return;
+      state.teacherData.skills = state.teacherData.skills || [];
+      state.teacherData.skills.unshift({ name, level });
+      saveTeacherData();
+      document.getElementById('tdSkillNameInput').value = '';
+      document.getElementById('tdSkillLevelInput').value = '';
+      renderTeacherSections();
+      showToast(`Skill "${name}" saved.`);
+    });
+
+    function removeTeacherSkill(i) {
+      state.teacherData.skills.splice(i, 1);
+      saveTeacherData();
+      renderTeacherSections();
+      showToast('Skill removed.');
+    }
+
+    document.getElementById('uploadLessonForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('tdLessonTitleInput').value.trim();
+      const note = document.getElementById('tdLessonNoteInput').value.trim();
+      if (!title || !note) return;
+      state.teacherData.lessons = state.teacherData.lessons || [];
+      state.teacherData.lessons.unshift({ title, note });
+      saveTeacherData();
+      document.getElementById('tdLessonTitleInput').value = '';
+      document.getElementById('tdLessonNoteInput').value = '';
+      renderTeacherSections();
+      showToast(`Uploaded lesson "${title}".`);
+    });
+
+    function bumpStudentProgress(idx) {
+      const s = state.teacherData.students[idx];
+      if (!s) return;
+      const current = parseInt(s.progress, 10) || 0;
+      s.progress = `${Math.min(100, current + 10)}%`;
+      saveTeacherData();
+      renderTeacherSections();
+      showToast(`Updated ${s.name}'s progress to ${s.progress}.`);
+    }
+
+    document.getElementById('addTeacherCourseForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const courseId = document.getElementById('tdCourseSelect').value;
+      const batch = document.getElementById('tdCourseBatch').value.trim();
+      const course = COURSES.find(c => c.id === courseId);
+      if (!course || !batch) return;
+      state.teacherData.myCourses.unshift({ id: course.id, title: course.title, batch });
+      saveTeacherData();
+      document.getElementById('tdCourseBatch').value = '';
+      renderTeacherSections();
+      showToast(`Added ${course.title} to My Courses.`);
+    });
+
+    function removeTeacherCourse(i) {
+      state.teacherData.myCourses.splice(i, 1);
+      saveTeacherData();
+      renderTeacherSections();
+    }
+
+    document.getElementById('scheduleClassForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const topic = document.getElementById('liveTopicInput').value.trim();
+      const dateRaw = document.getElementById('liveDateInput').value;
+      const cadence = document.getElementById('liveCadenceInput').value;
+      if (!topic || !dateRaw) return;
+      state.teacherData.liveClasses.unshift({ topic, date: dateRaw.replace('T', ' '), cadence });
+      saveTeacherData();
+      document.getElementById('liveTopicInput').value = '';
+      document.getElementById('liveDateInput').value = '';
+      renderTeacherSections();
+      showToast(`Scheduled "${topic}".`);
+    });
+
+    function removeLiveClass(i) {
+      state.teacherData.liveClasses.splice(i, 1);
+      saveTeacherData();
+      renderTeacherSections();
+    }
+
+    document.getElementById('createAssignmentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('assignTitleInput').value.trim();
+      const course = document.getElementById('assignCourseInput').value.trim();
+      const due = document.getElementById('assignDueInput').value;
+      if (!title || !course || !due) return;
+      state.teacherData.assignments.unshift({ title, course, due, submissions: 0 });
+      saveTeacherData();
+      document.getElementById('assignTitleInput').value = '';
+      document.getElementById('assignCourseInput').value = '';
+      document.getElementById('assignDueInput').value = '';
+      renderTeacherSections();
+      showToast(`Assignment "${title}" created.`);
+    });
+
+    function evaluateAssignment(i) {
+      const a = state.teacherData.assignments[i];
+      if (!a) return;
+      a.submissions = (a.submissions || 0) + 1;
+      saveTeacherData();
+      renderTeacherSections();
+      showToast(`Evaluated submission for "${a.title}".`);
+    }
+
+    function toggleAttendance(i) {
+      const att = state.teacherData.attendance[i];
+      if (!att) return;
+      att.status = att.status === 'Present' ? 'Absent' : 'Present';
+      saveTeacherData();
+      renderTeacherSections();
+      showToast(`${att.name} marked ${att.status}.`);
+    }
+
+    function requestTeacherPayout() {
+      if (state.teacherData.earnings.pending <= 0) {
+        showToast('No pending balance available for payout.');
+        return;
+      }
+      const amt = state.teacherData.earnings.pending;
+      state.teacherData.earnings.pending = 0;
+      state.teacherData.earnings.payouts.unshift({
+        id: `PAY-${Math.floor(1050 + Math.random() * 8900)}`,
+        date: new Date().toISOString().slice(0, 10),
+        amount: `₹${amt.toLocaleString()}`,
+        status: `Requested to ${UPI_NUMBER}`
+      });
+      saveTeacherData();
+      renderTeacherSections();
+      showToast(`Payout of ₹${amt.toLocaleString()} requested to ${UPI_NUMBER}.`);
+    }
+
+    function issueStudentCert(studentName, courseName) {
+      const label = `${studentName} — ${courseName}`;
+      if (!state.teacherData.issuedCerts.includes(label)) {
+        state.teacherData.issuedCerts.push(label);
+        saveTeacherData();
+      }
+      renderTeacherSections();
+      showToast(`Certificate issued for ${label}.`);
+    }
+
+    const CAT_STYLES = {
+      all: {
+        active: 'bg-gradient-to-r from-emerald-700 to-teal-600 text-white border border-emerald-700',
+        idle: 'bg-emerald-50/70 text-emerald-900 border border-emerald-200 hover:bg-emerald-100'
+      },
+      Free: {
+        active: 'bg-gradient-to-r from-emerald-600 to-green-500 text-white border border-emerald-600',
+        idle: 'bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100'
+      },
+      Technical: {
+        active: 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white border border-indigo-600',
+        idle: 'bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100'
+      },
+      Business: {
+        active: 'bg-gradient-to-r from-amber-500 to-orange-500 text-white border border-amber-500',
+        idle: 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
+      },
+      Plans: {
+        active: 'bg-gradient-to-r from-rose-500 to-pink-600 text-white border border-rose-500',
+        idle: 'bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100'
+      }
+    };
+
+    function setCategory(cat) {
+      state.activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const key = btn.dataset.cat;
+        const style = CAT_STYLES[key] || CAT_STYLES.all;
+        if (key === cat) {
+          btn.className = `cat-btn cat-btn-active px-4 py-2 rounded-full text-xs font-bold transition ${style.active}`;
+        } else {
+          btn.className = `cat-btn px-4 py-2 rounded-full text-xs font-bold transition ${style.idle}`;
+        }
+      });
+      renderCourses();
+    }
+
+    function renderCourses() {
+      const q = (document.getElementById('courseSearch')?.value || '').toLowerCase().trim();
+      const grid = document.getElementById('courseGrid');
+      if (!grid) return;
+      const filtered = COURSES.filter(c => {
+        const free = isCourseFree(c.id);
+        const matchCat =
+          state.activeCategory === 'all' ||
+          (state.activeCategory === 'Free' && free) ||
+          c.cat === state.activeCategory;
+        const matchQ = !q || c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = filtered.map((c, idx) => {
+        const free = isCourseFree(c.id);
+        const unlocked = free || state.isPro;
+        const delay = Math.min(idx * 35, 280);
+        const themeClass = free
+          ? 'bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/60 border-emerald-400 hover:border-emerald-600 ring-1 ring-emerald-200/70'
+          : c.cat === 'Business'
+            ? 'bg-gradient-to-br from-amber-50/50 via-white to-orange-50/40 border-amber-200 hover:border-amber-500'
+            : c.cat === 'Plans'
+              ? 'bg-gradient-to-br from-rose-50/50 via-white to-pink-50/40 border-rose-200 hover:border-rose-500'
+              : 'bg-gradient-to-br from-indigo-50/50 via-white to-blue-50/40 border-indigo-200 hover:border-indigo-500';
+        const clickGradient = free
+          ? 'linear-gradient(135deg, #059669, #0d9488)'
+          : c.cat === 'Business'
+            ? 'linear-gradient(135deg, #f59e0b, #ea580c)'
+            : c.cat === 'Plans'
+              ? 'linear-gradient(135deg, #f43f5e, #db2777)'
+              : 'linear-gradient(135deg, #4f46e5, #2563eb)';
+        return `
+        <button onclick="animateAndOpenCourse(this, '${c.id}', '${clickGradient}')" style="animation-delay:${delay}ms" class="course-card-anim text-left border ${themeClass} rounded-2xl p-5 shadow-sm group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="card-num-badge w-7 h-7 rounded-lg ${free ? 'bg-emerald-100 text-emerald-800 group-hover:bg-emerald-700' : c.cat === 'Business' ? 'bg-amber-100 text-amber-800 group-hover:bg-amber-600' : c.cat === 'Plans' ? 'bg-rose-100 text-rose-800 group-hover:bg-rose-600' : 'bg-indigo-100 text-indigo-800 group-hover:bg-indigo-600'} text-xs font-bold flex items-center justify-center group-hover:text-white transition">${idx + 1}</span>
+              <span class="card-status-badge px-2.5 py-0.5 rounded-full text-[10px] font-bold ${free ? 'bg-emerald-700 text-white' : (state.isPro ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-50 text-amber-900 border border-amber-200')}">
+                ${free ? 'Free Course • Free Batch' : (state.isPro ? 'Unlocked' : 'Premium Required')}
+              </span>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-base font-extrabold text-emerald-950">${c.title}</h3>
+              <span class="card-tag-badge px-2 py-0.5 rounded-md ${free ? 'bg-emerald-100 text-emerald-900' : c.cat === 'Business' ? 'bg-amber-100 text-amber-900' : c.cat === 'Plans' ? 'bg-rose-100 text-rose-900' : 'bg-indigo-100 text-indigo-900'} text-[10px] font-semibold">${free ? 'Free Batch' : c.tag}</span>
+            </div>
+            <p class="text-xs text-emerald-800/75 mt-1.5 leading-relaxed">${c.desc}</p>
+          </div>
+          <div class="card-footer-row mt-4 pt-3 border-t border-emerald-100/70 flex items-center justify-between text-xs font-semibold text-emerald-900">
+            <span>${unlocked ? (free ? 'Open Free Batch' : 'Open Full Course') : 'Unlock with Premium'}</span>
+            <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </div>
+        </button>
+      `;
+      }).join('') || `<div class="col-span-full text-center py-10 text-sm text-emerald-700">No courses match your search.</div>`;
+    }
+
+    function animateAndOpenCourse(btn, courseId, gradient) {
+      if (!btn) return openCourse(courseId);
+      btn.style.background = gradient;
+      btn.classList.add('course-card-clicked');
+      setTimeout(() => {
+        btn.classList.remove('course-card-clicked');
+        btn.style.background = '';
+        openCourse(courseId);
+      }, 260);
+    }
+
+    function openCourse(courseId) {
+      const course = COURSES.find(c => c.id === courseId);
+      if (!course) return;
+      const free = isCourseFree(courseId);
+
+      state.enrolledCourses = state.enrolledCourses || ['java', 'sql'];
+      if (!state.enrolledCourses.includes(courseId)) {
+        state.enrolledCourses.push(courseId);
+        localStorage.setItem('skillswap_enrolled_courses', JSON.stringify(state.enrolledCourses));
+      }
+
+      state.activeCourseId = courseId;
+      state.pendingCourseId = !free && !state.isPro && state.user?.role !== 'Teacher' ? courseId : null;
+      scrollDownSteps = 0;
+      lastScrollY = 0;
+      touchStartY = 0;
+
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('teacherDashboardView').classList.add('hidden');
+      document.getElementById('courseView').classList.remove('hidden');
+      document.getElementById('cwTitle').textContent = course.title;
+      document.getElementById('cwTag').textContent = free ? 'Free Batch' : course.tag;
+      document.getElementById('cwSubtitle').textContent = course.desc;
+      document.getElementById('videoCourseTitle').textContent = `${course.title} — 1-on-1 Live Mentoring`;
+
+      updateUIForUser();
+
+      document.getElementById('textbookContent').innerHTML = `
+        <h3 class="text-xl font-extrabold text-emerald-950">1. Executive Foundations of ${course.title}</h3>
+        <p>${course.desc} This structured guide walks you from core fundamentals to production-ready execution standards used in modern organizations.</p>
+        <div class="p-4 rounded-xl bg-emerald-950 text-amber-300 font-mono text-xs overflow-x-auto">
+          // ${course.title} Workspace Initialized ${free ? '(Free Batch — No Payment Required)' : ''}<br/>
+          // Scroll down to read full chapters and unlock certification.
+        </div>
+        <h4 class="text-base font-bold text-emerald-950 mt-4">2. Core Principles & Architecture</h4>
+        <p>Focus on clarity, maintainability, measurable outcomes, and disciplined verification. Use the Executive Scratchpad on the right to document key patterns and review notes before attempting the final assessment.</p>
+        <p>Understanding real-world architecture requires studying how components interact under load, how data flows across boundaries, and how edge cases are handled safely in production environments.</p>
+        <h4 class="text-base font-bold text-emerald-950 mt-4">3. Applied Execution Checklist</h4>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Define clear inputs, constraints, and success metrics.</li>
+          <li>Break complex workflows into modular, testable components.</li>
+          <li>Validate edge cases and document decisions concisely.</li>
+        </ul>
+        <h4 class="text-base font-bold text-emerald-950 mt-4">4. Deep-Dive Practical Walkthrough</h4>
+        <p>In enterprise teams, ${course.title} is applied alongside automated testing, code reviews, and continuous deployment pipelines. Start with small prototypes, measure results, and iterate with mentor feedback.</p>
+        <p>Complete all chapters and pass the 20-question assessment (14/20+) to earn your verified Skillswap Certificate.</p>
+      `;
+
+      document.getElementById('scratchpad').value = localStorage.getItem(`skillswap_note_${courseId}`) || '';
+      setWorkspaceTab('textbook');
+      buildAssessment(course.title);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      lastScrollY = 0;
+      scrollDownSteps = 0;
+      showToast(free ? `Free Batch: Welcome to ${course.title} Free Course!` : `Hello! Welcome to ${course.title} Course.`);
+
+      if (!hasCourseAccess(courseId)) {
+        openPaymentModal(course.title);
+      }
+    }
+
+    // Trigger Premium payment modal on scroll down AND on touch/pointer inside course until Premium is paid (exempting Free Batch: Java & SQL)
+    let lastScrollY = 0;
+    let scrollDownSteps = 0;
+    let touchStartY = 0;
+    let lastGateTriggerAt = 0;
+    let suppressGateUntil = 0;
+
+    function shouldGateCourseInteraction() {
+      if (Date.now() < suppressGateUntil) return false;
+      const courseView = document.getElementById('courseView');
+      const paymentModal = document.getElementById('paymentModal');
+      const isInsideCourse = courseView && !courseView.classList.contains('hidden');
+      const isModalOpen = paymentModal && !paymentModal.classList.contains('hidden');
+      return isInsideCourse && !hasCourseAccess(state.activeCourseId) && !isModalOpen;
+    }
+
+    function triggerCoursePremiumGate(reason) {
+      if (Date.now() < suppressGateUntil) return;
+      const now = Date.now();
+      if (now - lastGateTriggerAt < 450) return;
+      lastGateTriggerAt = now;
+      const course = COURSES.find(c => c.id === state.activeCourseId);
+      state.pendingCourseId = state.activeCourseId;
+      openPaymentModal(course ? course.title : null);
+      if (reason) showToast(reason);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!shouldGateCourseInteraction()) {
+        lastScrollY = window.scrollY;
+        return;
+      }
+
+      const currentY = window.scrollY;
+      if (currentY > lastScrollY + 12) {
+        scrollDownSteps += 1;
+        lastScrollY = currentY;
+        if (scrollDownSteps >= 1) {
+          scrollDownSteps = 0;
+          triggerCoursePremiumGate('Premium payment is required to continue inside this course.');
+        }
+      } else if (currentY < lastScrollY) {
+        lastScrollY = currentY;
+      }
+    }, { passive: true });
+
+    window.addEventListener('wheel', (e) => {
+      if (!shouldGateCourseInteraction()) return;
+      if (e.deltaY > 0) {
+        triggerCoursePremiumGate('Scroll down blocked: pay Premium to access this course.');
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches?.[0]?.clientY || 0;
+      if (!shouldGateCourseInteraction()) return;
+      triggerCoursePremiumGate('Touch locked: complete Premium payment to enter this course.');
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+      if (!shouldGateCourseInteraction()) return;
+      const currentY = e.touches?.[0]?.clientY || 0;
+      if (currentY < touchStartY || touchStartY === 0) {
+        triggerCoursePremiumGate('Scroll down blocked: pay Premium to access this course.');
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (!shouldGateCourseInteraction()) return;
+      if (e.target?.closest('header') || e.target?.closest('#paymentModal')) return;
+      triggerCoursePremiumGate('Pay Premium to unlock course interaction.');
+    }, true);
+
+    function goBackFromPaymentModal() {
+      suppressGateUntil = Date.now() + 1200;
+      state.pendingCourseId = null;
+      closeModal('paymentModal');
+      goHome();
+      showToast('Back to Student Dashboard.');
+    }
+
+    // Backspace / Escape inside Premium modal steps back to Student Dashboard (never logs out)
+    document.addEventListener('keydown', (e) => {
+      const paymentModal = document.getElementById('paymentModal');
+      const isPaymentOpen = paymentModal && !paymentModal.classList.contains('hidden');
+      if (!isPaymentOpen) return;
+
+      const tag = document.activeElement?.tagName?.toLowerCase();
+      const isEditable = tag === 'input' || tag === 'textarea' || document.activeElement?.isContentEditable;
+
+      if ((e.key === 'Backspace' && !isEditable) || e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        goBackFromPaymentModal();
+      }
+    }, true);
+
+    function goHome() {
+      document.getElementById('courseView').classList.add('hidden');
+      document.getElementById('teacherDashboardView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      setStudentTab('overview');
+      scrollDownSteps = 0;
+      lastScrollY = 0;
+      renderCourses();
+    }
+
+    function setWorkspaceTab(tab) {
+      const tb = document.getElementById('panelTextbook');
+      const as = document.getElementById('panelAssessment');
+      const tTb = document.getElementById('tabTextbook');
+      const tAs = document.getElementById('tabAssessment');
+      if (tab === 'textbook') {
+        tb.classList.remove('hidden'); as.classList.add('hidden');
+        tTb.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-emerald-700 text-white';
+        tAs.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-white text-emerald-900 border border-emerald-200 hover:bg-emerald-50';
+      } else {
+        tb.classList.add('hidden'); as.classList.remove('hidden');
+        tAs.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-emerald-700 text-white';
+        tTb.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-white text-emerald-900 border border-emerald-200 hover:bg-emerald-50';
+      }
+    }
+
+    function saveScratchpad() {
+      if (!state.activeCourseId) return;
+      localStorage.setItem(`skillswap_note_${state.activeCourseId}`, document.getElementById('scratchpad').value);
+    }
+
+    function buildAssessment(courseTitle) {
+      const container = document.getElementById('questionsContainer');
+      document.getElementById('openUnlockedCertBtn').classList.add('hidden');
+      document.getElementById('assessmentScoreBadge').textContent = 'Not submitted';
+      let html = '';
+      for (let i = 1; i <= 20; i++) {
+        html += `
+          <div class="p-4 rounded-xl border border-emerald-200/80 bg-emerald-50/40">
+            <div class="text-xs font-bold text-emerald-950 mb-2">Q${i}. What is a recommended best practice in ${courseTitle} (Module ${i})?</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white border border-emerald-200 cursor-pointer"><input type="radio" name="q${i}" value="a" /> Apply structured validation & clear standards</label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white border border-emerald-200 cursor-pointer"><input type="radio" name="q${i}" value="b" /> Skip documentation and testing</label>
+            </div>
+          </div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function submitAssessment() {
+      if (!hasCourseAccess(state.activeCourseId)) {
+        const course = COURSES.find(c => c.id === state.activeCourseId);
+        state.pendingCourseId = state.activeCourseId;
+        openPaymentModal(course ? course.title : null);
+        showToast('Premium payment required to submit the assessment and unlock your certificate.');
+        return;
+      }
+
+      let score = 0;
+      for (let i = 1; i <= 20; i++) {
+        const picked = document.querySelector(`input[name="q${i}"]:checked`);
+        if (picked && picked.value === 'a') score++;
+      }
+      const badge = document.getElementById('assessmentScoreBadge');
+      badge.textContent = `Score: ${score} / 20`;
+      if (score >= 14) {
+        badge.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold';
+        document.getElementById('openUnlockedCertBtn').classList.remove('hidden');
+        const course = COURSES.find(c => c.id === state.activeCourseId);
+        state.earnedCertificates = state.earnedCertificates || [];
+        if (course && !state.earnedCertificates.some(x => x.course === course.title)) {
+          state.earnedCertificates.push({ course: course.title, date: new Date().toLocaleDateString() });
+          localStorage.setItem('skillswap_earned_certs', JSON.stringify(state.earnedCertificates));
+        }
+        showToast(`Passed (${score}/20)! Certificate unlocked.`);
+      } else {
+        badge.className = 'px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold';
+        showToast(`Score: ${score}/20. Need 14/20 to unlock certificate.`);
+      }
+    }
+
+    function selectTier(tierKey) {
+      state.activeTier = tierKey === '999' ? '999' : '499';
+      localStorage.setItem('skillswap_pro_tier', state.activeTier);
+      const c499 = document.getElementById('tierCard499');
+      const c999 = document.getElementById('tierCard999');
+      if (state.activeTier === '999') {
+        c999.className = 'text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50/60 transition';
+        c499.className = 'text-left p-4 rounded-xl border-2 border-emerald-200 bg-white hover:border-emerald-400 transition';
+      } else {
+        c499.className = 'text-left p-4 rounded-xl border-2 border-amber-500 bg-amber-50/40 transition';
+        c999.className = 'text-left p-4 rounded-xl border-2 border-emerald-200 bg-white hover:border-emerald-400 transition';
+      }
+      document.getElementById('selectedPlanSummary').textContent = TIER_DETAILS[state.activeTier].label;
+    }
+
+    function openPaymentModal(skillName) {
+      selectTier(state.activeTier || '499');
+      const notice = document.getElementById('paymentSkillNotice');
+      if (skillName) {
+        notice.textContent = `Premium payment is required to unlock "${skillName}". Choose ₹499 (1 Month Only) or ₹999 and pay to UPI ${UPI_NUMBER}.`;
+      } else {
+        notice.textContent = `Choose ₹499 (1 Month Only — Weekly Live + Certificate) or ₹999 (Career & Interview + Daily Live + Certificate) via UPI ${UPI_NUMBER}.`;
+      }
+      document.getElementById('paymentModal').classList.remove('hidden');
+    }
+
+    function copyUpi() {
+      navigator.clipboard?.writeText(UPI_NUMBER);
+      showToast(`UPI ${UPI_NUMBER} copied to clipboard.`);
+    }
+
+    function submitProPayment() {
+      const utr = document.getElementById('utrInput').value.trim();
+      if (utr.length < 6) {
+        showToast('Please enter a valid UPI Reference / UTR number.');
+        return;
+      }
+      state.isPro = true;
+      localStorage.setItem('skillswap_is_pro', 'true');
+      const tierInfo = TIER_DETAILS[state.activeTier] || TIER_DETAILS['499'];
+      closeModal('paymentModal');
+      updateUIForUser();
+      trackAdminEvent('Premium Activated', `${state.user?.name || 'User'} — ${tierInfo.label} — UTR: ${utr}`);
+
+      if (state.pendingCourseId) {
+        const pending = COURSES.find(c => c.id === state.pendingCourseId);
+        const targetId = state.pendingCourseId;
+        state.pendingCourseId = null;
+        showToast(`Payment verified! Allowing access to ${pending ? pending.title : 'skill'}...`);
+        setTimeout(() => openCourse(targetId), 500);
+      } else {
+        showToast(`Payment verified! ${tierInfo.label} is now active.`);
+        renderCourses();
+      }
+    }
+
+    function openVideoModal() {
+      if (!state.isPro && state.user?.role !== 'Teacher') {
+        openPaymentModal('Live Video Call');
+        return;
+      }
+      document.getElementById('videoModal').classList.remove('hidden');
+    }
+
+    function openChatModal() {
+      document.getElementById('chatModal').classList.remove('hidden');
+      renderChat();
+    }
+
+    function renderChat() {
+      const box = document.getElementById('chatMessages');
+      if (!box) return;
+      if (!state.chat.length) {
+        box.innerHTML = `<div class="text-center text-xs text-emerald-700/70 py-8">No messages yet. Share a study tip or ask a question!</div>`;
+        return;
+      }
+      box.innerHTML = state.chat.map(m => `
+        <div class="bg-white border border-emerald-200/80 rounded-xl p-3 shadow-sm">
+          <div class="flex items-center justify-between text-[10px] mb-1">
+            <span class="font-bold text-emerald-950">${m.sender}</span>
+            <span class="text-emerald-600">${m.time}</span>
+          </div>
+          <div class="text-xs text-emerald-900">${m.text}</div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const warn = document.getElementById('chatWarning');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const mod = checkModerationFilter(text);
+      if (!mod.ok) {
+        warn.textContent = mod.reason;
+        warn.classList.remove('hidden');
+        showToast(mod.reason);
+        return;
+      }
+
+      warn.classList.add('hidden');
+      state.chat.push({
+        sender: state.user?.name || 'Student',
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        text: text.replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      });
+      localStorage.setItem('skillswap_student_chat', JSON.stringify(state.chat));
+      input.value = '';
+      renderChat();
+    });
+
+    function openAdminModal() {
+      document.getElementById('adminTotalEvents').textContent = state.adminLogs.length;
+      document.getElementById('adminProStatus').textContent = state.isPro ? `₹${state.activeTier} Active` : 'Inactive';
+      document.getElementById('adminUsersCount').textContent = state.registeredUsers.length;
+
+      const usersBox = document.getElementById('adminUsersQueue');
+      usersBox.innerHTML = state.registeredUsers.length
+        ? state.registeredUsers.map((u, idx) => `
+          <div class="p-3 rounded-xl bg-emerald-50/50 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-emerald-950">${u.name} <span class="text-emerald-700 font-normal">(${u.email})</span></div>
+              <div class="text-[11px] text-emerald-800">Role: <strong>${u.role}</strong>${u.role === 'Teacher' ? ` • ${u.qualification || 'Educator'} • ${u.skills || ''}` : ''}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <select onchange="adminChangeUserRole(${idx}, this.value)" class="px-2 py-1 rounded-lg border border-emerald-300 bg-white text-[11px] font-bold text-emerald-950">
+                <option value="Student" ${u.role === 'Student' ? 'selected' : ''}>Student</option>
+                <option value="Teacher" ${u.role === 'Teacher' ? 'selected' : ''}>Teacher</option>
+              </select>
+              ${u.role === 'Teacher' && !u.approved
+                ? `<button onclick="approveTeacherByEmail('${u.email}')" class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold">Approve Teacher</button>`
+                : `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-[11px] font-bold">${u.role === 'Teacher' ? 'Approved' : 'Active'}</span>`
+              }
+            </div>
+          </div>
+        `).join('')
+        : `<div class="text-emerald-700/70">No registered users yet.</div>`;
+
+      const list = document.getElementById('adminLogList');
+      list.innerHTML = state.adminLogs.length
+        ? state.adminLogs.map(l => `<div class="p-2 rounded-lg bg-white border border-emerald-200/70"><div class="font-bold text-emerald-950">${l.event}</div><div class="text-emerald-800">${l.details}</div><div class="text-[10px] text-emerald-600 mt-0.5">${l.time}</div></div>`).join('')
+        : `<div class="text-emerald-700/70 text-center py-4">No events logged yet.</div>`;
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+
+    function adminChangeUserRole(idx, newRole) {
+      const target = state.registeredUsers[idx];
+      if (!target) return;
+      target.role = newRole;
+      if (newRole === 'Student') target.approved = true;
+      localStorage.setItem('skillswap_users', JSON.stringify(state.registeredUsers));
+      if (state.user && state.user.email.toLowerCase() === target.email.toLowerCase()) {
+        const { passwordHash, ...safeUser } = target;
+        state.user = safeUser;
+        updateUIForUser();
+        redirectByRole();
+      }
+      openAdminModal();
+      showToast(`Updated ${target.name}'s role to ${newRole}.`);
+    }
+
+    function approveTeacherByEmail(email) {
+      const idx = state.registeredUsers.findIndex(u => u.email.toLowerCase() === email.toLowerCase());
+      if (idx === -1) return;
+      state.registeredUsers[idx].approved = true;
+      state.registeredUsers[idx].role = 'Teacher';
+      localStorage.setItem('skillswap_users', JSON.stringify(state.registeredUsers));
+      trackAdminEvent('Teacher Approved', `Approved Teacher account: ${state.registeredUsers[idx].name} (${email})`);
+      if (state.user && state.user.email.toLowerCase() === email.toLowerCase()) {
+        const { passwordHash, ...safeUser } = state.registeredUsers[idx];
+        state.user = safeUser;
+        updateUIForUser();
+        openTeacherDashboard();
+      }
+      openAdminModal();
+      showToast('Teacher approved! Teacher Dashboard access unlocked.');
+    }
+
+    function openCertificateModal(overrideCourseTitle) {
+      const course = COURSES.find(c => c.id === state.activeCourseId);
+      document.getElementById('certUserName').textContent = state.user?.name || 'Enter your name';
+      document.getElementById('certCourseName').textContent = overrideCourseTitle || (course ? course.title : 'Executive Track');
+      document.getElementById('certDate').textContent = `Issued on ${new Date().toLocaleDateString()}`;
+      document.getElementById('certificateModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      if (id === 'paymentModal' && !state.isPro && state.user?.role !== 'Teacher') {
+        scrollDownSteps = 0;
+        lastScrollY = window.scrollY;
+      }
+    }
+
+    // Boot: automatically restore remembered session if valid
+    const rememberedUser = restoreRememberedSession();
+    if (rememberedUser) {
+      state.user = rememberedUser;
+      enterApp();
+    } else {
+      switchAuthView('register');
+    }
+  </script>
+</body>
+</html>
